@@ -1,0 +1,25 @@
+{
+  "schema_version":"0.1.0",
+  "deck_id":"demo-deck-001",
+  "title":"Minimal Schema Fixture",
+  "mode":"create",
+  "language":"zh-CN",
+  "communication_goal":{"purpose":"说明一个核心观点","desired_action":"理解并讨论"},
+  "canvas":{"width_in":13.333,"height_in":7.5,"aspect_ratio":"16:9"},
+  "slides":[{
+    "slide_id":"slide-001",
+    "index":1,
+    "role":"thesis",
+    "intent":{"primary_message":"先定义问题，再选择视觉表达","density_profile":"adaptive"},
+    "objects":[{
+      "object_id":"title-001",
+      "kind":"text",
+      "semantic_role":"headline",
+      "geometry":{"x":0.08,"y":0.12,"width":0.72,"height":0.2},
+      "z_index":10,
+      "text":{"content":"先定义问题，再选择视觉表达","style":{"font_size_pt":30,"font_weight":"bold","alignment":"left"}},
+      "editability":"native_editable",
+      "provenance":{"kind":"generated","description":"Illustrative fixture"}
+    }]
+  }]
+}
