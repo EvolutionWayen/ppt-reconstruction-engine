@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "replace-with-case-id",
+  "page_id": "page-001",
+  "status": "discovered",
+  "source": {
+    "title": "Replace with exact case title",
+    "creator": null,
+    "url": "https://example.com/replace-with-source",
+    "source_type": "official",
+    "published_at": null,
+    "accessed_at": "2026-12-06",
+    "evidence_locator": null
+  },
+  "rights": {
+    "status": "link_only",
+    "license_name": null,
+    "license_url": null,
+    "permission_evidence": null,
+    "attribution_required": null,
+    "local_asset_allowed": false,
+    "local_asset_path": null
+  },
+  "page": {
+    "role": "unknown",
+    "canvas": {"width": 16, "height": 9, "unit": "in"},
+    "inspection_status": "not_inspected",
+    "page_number": null,
+    "timestamp": null
+  },
+  "evidence": [],
+  "annotation": {
+    "observed": [],
+    "inferred": [],
+    "proposed": [],
+    "unknown": ["页面视觉尚未检查；不得填写推测性 OBSERVED 特征。"],
+    "dimensions_reviewed": []
+  },
+  "quality": {
+    "reviewer": null,
+    "confidence": "low",
+    "duplicate_checked": false,
+    "qa_notes": ["Template only: replace all placeholder fields before use."]
+  }
+}
