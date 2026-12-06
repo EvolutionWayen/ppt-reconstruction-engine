@@ -6,7 +6,18 @@
     "target_application": "PowerPoint",
     "target_application_version": "unspecified",
     "render_engine": "not_configured",
-    "render_engine_version": "not_configured"
+    "render_engine_version": "not_configured",
+    "supported_features": [
+      "text_body",
+      "paragraph_runs",
+      "image_asset",
+      "alpha_channel",
+      "native_crop",
+      "svg_asset",
+      "chart_data",
+      "child_objects",
+      "group_transform"
+    ]
   },
   "objects": [
     {
