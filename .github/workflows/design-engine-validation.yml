@@ -11,6 +11,7 @@ on:
       - "pptx_compiler/**"
       - "renderers/**"
       - "visual-qa/**"
+      - "aesthetic-engine/**"
       - ".github/workflows/design-engine-validation.yml"
       - "README.md"
   pull_request:
@@ -23,6 +24,7 @@ on:
       - "pptx_compiler/**"
       - "renderers/**"
       - "visual-qa/**"
+      - "aesthetic-engine/**"
       - ".github/workflows/design-engine-validation.yml"
       - "README.md"
 
@@ -62,6 +64,8 @@ jobs:
           python -c "import json, pathlib; r=json.loads(pathlib.Path('$RUNNER_TEMP/render-report.json').read_text()); assert r['status'] == 'rendered' and len(r['pages']) == 1, r; p=r['pages'][0]; assert p['width_px'] > 0 and p['height_px'] > 0, r"
       - name: Run deterministic Visual QA on fixture
         run: python validators/visual_qa.py examples/visual-qa/demo-document.json --output "$RUNNER_TEMP/visual-qa.json"
+      - name: Run AIE deterministic aesthetic measurements
+        run: python validators/aesthetic_qa.py examples/aesthetic-qa/demo-document.json --brand examples/aesthetic-qa/demo-brand.json --profile aesthetic-engine/profiles/corporate-report.json --output "$RUNNER_TEMP/aie-report.json"
       - name: Compare rendered page against pinned identical baseline
         run: |
           cp "$RUNNER_TEMP/rendered/compiler-demo-slide-1.png" "$RUNNER_TEMP/reference.png"
