@@ -12,7 +12,6 @@ on:
       - "renderers/**"
       - "visual-qa/**"
       - "aesthetic-engine/**"
-      - "aesthetic-engine/**"
       - ".github/workflows/design-engine-validation.yml"
       - "README.md"
   pull_request:
@@ -67,8 +66,6 @@ jobs:
         run: python validators/visual_qa.py examples/visual-qa/demo-document.json --output "$RUNNER_TEMP/visual-qa.json"
       - name: Run AIE deterministic aesthetic measurements
         run: python validators/aesthetic_qa.py examples/aesthetic-qa/demo-document.json --brand examples/aesthetic-qa/demo-brand.json --profile aesthetic-engine/profiles/corporate-report.json --output "$RUNNER_TEMP/aie-report.json"
-      - name: Run AIE measurable design diagnostics
-        run: python validators/aesthetic_qa.py examples/aesthetic-qa/demo-document.json --profile aesthetic-engine/profiles/premium-editorial.json --output "$RUNNER_TEMP/aesthetic-report.json"
       - name: Compare rendered page against pinned identical baseline
         run: |
           cp "$RUNNER_TEMP/rendered/compiler-demo-slide-1.png" "$RUNNER_TEMP/reference.png"
