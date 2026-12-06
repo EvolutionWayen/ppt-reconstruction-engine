@@ -64,3 +64,14 @@ V2 must not be labelled validated until:
 - unzip/XML inspection confirms expected object types;
 - render comparison passes defined tolerances;
 - editability is verified by reopening and modifying representative native objects.
+
+## Semantic validator scope
+
+The repository includes `validators/object_model_v2.py` and unit tests. Run them from the repository root:
+
+```bash
+python validators/object_model_v2.py path/to/object-model-v2-document.json
+python -m unittest tests/test_object_model_v2.py
+```
+
+These checks are intentionally separate from JSON Schema validation. They check cross-object references, group containment cycles, occlusion ordering, object-kind/PowerPoint-target compatibility, image crop exhaustion, and evidence for fully-native editability claims. They do not inspect generated OOXML or prove PowerPoint round-trip behavior.
