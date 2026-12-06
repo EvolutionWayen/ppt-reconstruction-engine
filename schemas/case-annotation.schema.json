@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evolutionwayen.github.io/ppt-reconstruction-engine/schemas/case-annotation.schema.json",
+  "title": "PPT Visual Case Page Annotation",
+  "description": "Page-level annotation contract. Separates source facts, visual observations, inferences, proposed rules and rights metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "case_id", "page_id", "status", "source", "rights", "page", "evidence", "annotation"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "case_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,79}$"},
+    "page_id": {"type": "string", "pattern": "^page-[0-9]{3,4}$"},
+    "status": {"enum": ["discovered", "source_verified", "rights_classified", "visual_reviewed", "annotated", "qa_passed", "active", "blocked_rights", "source_unavailable", "insufficient_evidence", "rejected_duplicate"]},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "url", "source_type", "accessed_at"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "creator": {"type": ["string", "null"]},
+        "url": {"type": "string", "format": "uri"},
+        "source_type": {"enum": ["official", "creator", "institution", "media", "repost", "public_file"]},
+        "published_at": {"type": ["string", "null"], "format": "date"},
+        "accessed_at": {"type": "string", "format": "date"},
+        "evidence_locator": {"type": ["string", "null"], "description": "Page number, image ID, video timestamp or source section."}
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "local_asset_allowed"],
+      "properties": {
+        "status": {"enum": ["link_only", "permission_required", "licensed", "public_domain", "user_authorized"]},
+        "license_name": {"type": ["string", "null"]},
+        "license_url": {"type": ["string", "null"], "format": "uri"},
+        "permission_evidence": {"type": ["string", "null"]},
+        "attribution_required": {"type": ["boolean", "null"]},
+        "local_asset_allowed": {"type": "boolean"},
+        "local_asset_path": {"type": ["string", "null"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"enum": ["link_only", "permission_required"]}}},
+          "then": {"properties": {"local_asset_allowed": {"const": false}, "local_asset_path": {"type": "null"}}}
+        },
+        {
+          "if": {"properties": {"status": {"enum": ["licensed", "public_domain", "user_authorized"]}}},
+          "then": {"properties": {"local_asset_allowed": {"const": true}}}
+        }
+      ]
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "canvas", "inspection_status"],
+      "properties": {
+        "role": {"enum": ["cover", "agenda", "section_divider", "thesis", "comparison", "process", "timeline", "framework", "data", "chart", "table", "product_hero", "feature_explainer", "case_story", "quote", "image_text", "tutorial", "summary", "appendix", "unknown"]},
+        "canvas": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height", "unit"],
+          "properties": {
+            "width": {"type": "number", "exclusiveMinimum": 0},
+            "height": {"type": "number", "exclusiveMinimum": 0},
+            "unit": {"enum": ["px", "pt", "in", "mm"]}
+          }
+        },
+        "inspection_status": {"enum": ["not_inspected", "visual_checked", "video_checked", "source_file_checked"]},
+        "page_number": {"type": ["integer", "null"], "minimum": 1},
+        "timestamp": {"type": ["string", "null"]}
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["evidence_id", "kind", "locator", "claim"],
+        "properties": {
+          "evidence_id": {"type": "string"},
+          "kind": {"enum": ["source_fact", "visible_observation", "creator_statement", "media_report", "license_record"]},
+          "locator": {"type": "string"},
+          "claim": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observed", "inferred", "proposed", "unknown", "dimensions_reviewed"],
+      "properties": {
+        "observed": {"type": "array", "items": {"$ref": "#/$defs/visualToken"}},
+        "inferred": {"type": "array", "items": {"$ref": "#/$defs/rule"}},
+        "proposed": {"type": "array", "items": {"$ref": "#/$defs/rule"}},
+        "unknown": {"type": "array", "items": {"type": "string"}},
+        "dimensions_reviewed": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["composition", "grid", "hierarchy", "typography", "color", "imagery", "shape_line", "depth_effect", "density_whitespace", "rhythm", "data_encoding", "motion"]}
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {"type": ["string", "null"]},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "duplicate_checked": {"type": "boolean"},
+        "qa_notes": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "$defs": {
+    "visualToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "statement", "confidence", "evidence_ids"],
+      "properties": {
+        "dimension": {"enum": ["composition", "grid", "hierarchy", "typography", "color", "imagery", "shape_line", "depth_effect", "density_whitespace", "rhythm", "data_encoding", "motion"]},
+        "statement": {"type": "string", "minLength": 1},
+        "normalized_value": {"type": ["string", "number", "object", "null"]},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "evidence_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule_id", "statement", "confidence", "basis"],
+      "properties": {
+        "rule_id": {"type": "string"},
+        "statement": {"type": "string", "minLength": 1},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "basis": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    }
+  }
+}
