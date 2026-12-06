@@ -1,0 +1,5 @@
+{
+ "schema_version":"0.1.0","brand_id":"aie-demo-brand","name":"AIE Demonstration Brand","constraints":[],
+ "tokens":{"colors":{"navy":"#183B56","teal":"#00A6A6","white":"#FFFFFF","slate":"#506070"},
+ "typography":{"headline":{"font_family":"Aptos Display","size_pt":30},"body":{"font_family":"Aptos","size_pt":18}}}
+}
