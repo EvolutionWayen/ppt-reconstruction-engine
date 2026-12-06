@@ -65,3 +65,26 @@ python -m unittest discover -s tests -v
 ```
 
 The semantic validator complements JSON Schema by checking object references, group containment cycles, occlusion order, export target compatibility, crop bounds, and evidence required for fully-native editability claims. JSON Schema validation must still run separately.
+
+## PowerPoint Object Mapping Engine
+
+The mapping layer converts DOM V2 objects into explicit PresentationML export plans. It is capability-aware and refuses silent rasterization when editability is required.
+
+- [Mapping engine overview](powerpoint-mapping/README.md)
+- [Mapping rules](powerpoint-mapping/mapping-rules.v1.json)
+- [Capability matrix](powerpoint-mapping/capability-matrix.v1.json)
+- [Mapping decisions](powerpoint-mapping/decision-record.md)
+- [Technical references](powerpoint-mapping/references.md)
+- [Mapping planner](validators/powerpoint_mapping.py)
+- [Mapping planner tests](tests/test_powerpoint_mapping.py)
+
+Run locally:
+
+```bash
+python -m pip install jsonschema
+python -m unittest discover -s tests -v
+python validators/validate_object_schemas.py
+python validators/powerpoint_mapping.py examples/mapping-v1/mapping-request.json
+```
+
+GitHub Actions runs unit tests and Draft 2020-12 fixture validation when relevant files change. The mapping planner creates an export plan only; a PPTX writer, OOXML package inspection, renderer comparison, and editability round-trip are still required.
