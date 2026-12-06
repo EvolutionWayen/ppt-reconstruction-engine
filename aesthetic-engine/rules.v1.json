@@ -1,0 +1,10 @@
+{
+  "schema_version":"1.0.0","engine":"AIE","lifecycle":"proposed",
+  "rules":[
+    {"rule_id":"AIE-GEO-001","dimension":"composition","method":"normalized_bounds","severity":"error","status":"proposed","evidence_required":["object_id","bounds"]},
+    {"rule_id":"AIE-TYPE-001","dimension":"typography","method":"distinct_font_size_levels","severity":"warning","status":"proposed","evidence_required":["object_ids","observed_levels","threshold"]},
+    {"rule_id":"AIE-COLOR-001","dimension":"brand_fidelity","method":"exact_brand_token_comparison","severity":"info","status":"proposed","evidence_required":["observed_colors","brand_tokens"]},
+    {"rule_id":"AIE-COLOR-002","dimension":"color","method":"wcag_contrast_ratio_explicit_solid_background","severity":"warning","status":"proposed","evidence_required":["text_object_id","background_object_id","contrast_ratio"]}
+  ],
+  "scoring_policy":{"aggregate_aesthetic_score":false,"deterministic_metrics_are_not_subjective_scores":true,"subjective_dimensions_require_expert_review":true}
+}
