@@ -15,6 +15,14 @@ Status: initial contract proposal; not yet validated against a production PPTX c
 - reconstruction.schema.json — screenshot observations, object hypotheses and layer graph.
 - qa.schema.json — machine checks, expert review and acceptance status.
 
+## Visual case annotation
+
+- [case-annotation.schema.json](case-annotation.schema.json) — page-level visual reference annotation, including source provenance, rights status, page role, evidence locators, observed/inferred/proposed tokens and QA state.
+- [Blank annotation template](../examples/case-annotations/page-001.template.json)
+- [Acquisition and annotation protocol](../docs/cases/07-visual-case-annotation-protocol.md)
+
+This contract is separate from slide-object schemas: it describes evidence about a reference page, not the editable objects of a generated slide.
+
 ## Conventions
 
 Coordinates and dimensions in geometry objects are normalized to 0–1. Larger z_index values render in front. IDs are stable within a deck. Reconstruction hypotheses must preserve confidence and provenance. Unknown information must remain unknown rather than be fabricated.
