@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evolutionwayen.github.io/ppt-reconstruction-engine/powerpoint-mapping/mapping-rules.v1.json",
+  "version": "1.0.0",
+  "description": "Deterministic DOM V2 to PresentationML export mapping rules.",
+  "rules": [
+    {
+      "kind": "text",
+      "preferred_target": "sp",
+      "preferred_strategy": "native",
+      "ooxml": [
+        "p:sp",
+        "p:txBody",
+        "a:p",
+        "a:r"
+      ],
+      "fallbacks": [
+        "composite",
+        "unsupported"
+      ],
+      "requires": [
+        "text_body",
+        "paragraph_runs"
+      ],
+      "editable_parts": [
+        "paragraphs",
+        "runs",
+        "position",
+        "shape_fill"
+      ]
+    },
+    {
+      "kind": "shape",
+      "preferred_target": "sp",
+      "preferred_strategy": "native",
+      "ooxml": [
+        "p:sp",
+        "a:prstGeom",
+        "a:custGeom"
+      ],
+      "fallbacks": [
+        "vector_conversion",
+        "raster_fallback",
+        "unsupported"
+      ],
+      "requires": [
+        "shape_geometry"
+      ],
+      "editable_parts": [
+        "geometry",
+        "fill",
+        "stroke",
+        "position"
+      ]
+    },
+    {
+      "kind": "freeform",
+      "preferred_target": "sp",
+      "preferred_strategy": "native",
+      "ooxml": [
+        "p:sp",
+        "a:custGeom"
+      ],
+      "fallbacks": [
+        "svg_embed",
+        "raster_fallback",
+        "unsupported"
+      ],
+      "requires": [
+        "custom_geometry"
+      ],
+      "editable_parts": [
+        "path_nodes",
+        "fill",
+        "stroke",
+        "position"
+      ]
+    },
+    {
+      "kind": "line",
+      "preferred_target": "cxnSp",
+      "preferred_strategy": "native",
+      "ooxml": [
+        "p:cxnSp",
+        "a:ln"
+      ],
+      "fallbacks": [
+        "sp",
+        "unsupported"
+      ],
+      "requires": [
+        "connector_geometry"
+      ],
+      "editable_parts": [
+        "endpoints",
+        "line_style",
+        "arrowheads"
+      ]
+    },
+    {
+      "kind": "image",
+      "preferred_target": "pic",
+      "preferred_strategy": "native",
+      "ooxml": [
+        "p:pic",
+        "p:blipFill",
+        "a:srcRect"
+      ],
+      "fallbacks": [
+        "unsupported"
+      ],
+      "requires": [
+        "image_asset"
+      ],
+      "editable_parts": [
+        "position",
+        "crop",
+        "transparency"
+      ],
+      "non_editable_parts": [
+        "source_pixels"
+      ]
+    },
+    {
+      "kind": "svg",
+      "preferred_target": "pic",
+      "preferred_strategy": "svg_embed",
+      "ooxml": [
+        "p:pic",
+        "a:blip",
+        "asvg:svgBlip"
+      ],
+      "fallbacks": [
+        "vector_conversion",
+        "raster_fallback",
+        "unsupported"
+      ],
+      "requires": [
+        "svg_asset"
+      ],
+      "editable_parts": [
+        "position"
+      ],
+      "non_editable_parts": [
+        "svg_path_nodes_when_embedded"
+      ]
+    },
+    {
+      "kind": "group",
+      "preferred_target": "grpSp",
+      "preferred_strategy": "native",
+      "ooxml": [
+        "p:grpSp",
+        "p:grpSpPr",
+        "a:xfrm"
+      ],
+      "fallbacks": [
+        "composite",
+        "unsupported"
+      ],
+      "requires": [
+        "child_objects",
+        "group_transform"
+      ],
+      "editable_parts": [
+        "children",
+        "group_transform"
+      ]
+    },
+    {
+      "kind": "chart",
+      "preferred_target": "graphicFrame",
+      "preferred_strategy": "native",
+      "ooxml": [
+        "p:graphicFrame",
+        "c:chart"
+      ],
+      "fallbacks": [
+        "raster_fallback",
+        "unsupported"
+      ],
+      "requires": [
+        "chart_data"
+      ],
+      "editable_parts": [
+        "chart_data",
+        "series",
+        "axes",
+        "legend"
+      ]
+    },
+    {
+      "kind": "table",
+      "preferred_target": "graphicFrame",
+      "preferred_strategy": "native",
+      "ooxml": [
+        "p:graphicFrame",
+        "a:tbl"
+      ],
+      "fallbacks": [
+        "raster_fallback",
+        "unsupported"
+      ],
+      "requires": [
+        "table_cells"
+      ],
+      "editable_parts": [
+        "rows",
+        "columns",
+        "cells",
+        "cell_formatting"
+      ]
+    },
+    {
+      "kind": "icon",
+      "preferred_target": "sp",
+      "preferred_strategy": "vector_conversion",
+      "ooxml": [
+        "p:sp",
+        "a:custGeom"
+      ],
+      "fallbacks": [
+        "svg_embed",
+        "raster_fallback",
+        "unsupported"
+      ],
+      "requires": [
+        "icon_vector_asset"
+      ],
+      "editable_parts": [
+        "converted_paths",
+        "fill",
+        "stroke"
+      ]
+    },
+    {
+      "kind": "video",
+      "preferred_target": "pic",
+      "preferred_strategy": "native_with_extensions",
+      "ooxml": [
+        "p:pic",
+        "a:videoFile",
+        "p:extLst"
+      ],
+      "fallbacks": [
+        "unsupported"
+      ],
+      "requires": [
+        "media_asset",
+        "media_relationships"
+      ],
+      "editable_parts": [
+        "poster",
+        "playback_configuration"
+      ],
+      "non_editable_parts": [
+        "video_frames"
+      ]
+    }
+  ],
+  "global_constraints": [
+    "Shape-tree child order determines z-order; emit back-to-front.",
+    "Group transforms must preserve child coordinate systems and group extents.",
+    "Do not claim fully_native editability from the selected mapping strategy alone.",
+    "Do not silently convert editable chart or table data into a raster image.",
+    "If a requested feature is unsupported, fail or use an explicitly permitted fallback and record loss."
+  ]
+}
