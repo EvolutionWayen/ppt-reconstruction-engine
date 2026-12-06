@@ -1,0 +1,26 @@
+{
+  "model_version": "2.0.0",
+  "objects": [
+    {
+      "object_id": "background-panel",
+      "kind": "shape",
+      "geometry": {"coordinate_space": "normalized_canvas", "bounds": {"x": 0.04, "y": 0.06, "width": 0.92, "height": 0.88}},
+      "layer": {"z_index": 1, "render_order": 1},
+      "payload": {"preset": "rect"}
+    },
+    {
+      "object_id": "title",
+      "kind": "text",
+      "geometry": {"coordinate_space": "normalized_canvas", "bounds": {"x": 0.1, "y": 0.2, "width": 0.8, "height": 0.16}},
+      "layer": {"z_index": 2, "render_order": 2},
+      "payload": {"paragraphs": [{"runs": [{"text": "Visual QA checks geometry and text fit", "font_size_pt": 30}]}]}
+    },
+    {
+      "object_id": "overlap-warning",
+      "kind": "shape",
+      "geometry": {"coordinate_space": "normalized_canvas", "bounds": {"x": 0.78, "y": 0.26, "width": 0.18, "height": 0.25}},
+      "layer": {"z_index": 3, "render_order": 3},
+      "payload": {"preset": "ellipse"}
+    }
+  ]
+}
