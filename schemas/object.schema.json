@@ -1,0 +1,36 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://evolutionwayen.github.io/ppt-reconstruction-engine/schemas/object.schema.json",
+  "title":"Design Object Model",
+  "$defs":{
+    "fill":{"type":"object","additionalProperties":false,"required":["type"],"properties":{"type":{"enum":["solid","linear_gradient","radial_gradient","picture","pattern","none"]},"color":{"$ref":"common.schema.json#/$defs/color"},"gradient_stops":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["offset","color"],"properties":{"offset":{"type":"number","minimum":0,"maximum":1},"color":{"$ref":"common.schema.json#/$defs/color"}}}},"angle_deg":{"type":"number"},"opacity":{"type":"number","minimum":0,"maximum":1}}},
+    "stroke":{"type":"object","additionalProperties":false,"properties":{"color":{"$ref":"common.schema.json#/$defs/color"},"width_pt":{"type":"number","minimum":0},"dash":{"enum":["solid","dash","dot","dash_dot","none"]},"opacity":{"type":"number","minimum":0,"maximum":1}}},
+    "text_style":{"type":"object","additionalProperties":false,"properties":{"font_family":{"type":"string"},"font_size_pt":{"type":"number","exclusiveMinimum":0},"font_weight":{"enum":["light","regular","medium","semibold","bold","black","unknown"]},"italic":{"type":"boolean"},"color":{"$ref":"common.schema.json#/$defs/color"},"alignment":{"enum":["left","center","right","justify"]},"vertical_alignment":{"enum":["top","middle","bottom"]},"line_spacing":{"type":"number","exclusiveMinimum":0},"letter_spacing_pt":{"type":"number"}}},
+    "design_object":{
+      "type":"object","additionalProperties":false,
+      "required":["object_id","kind","geometry","z_index","editability"],
+      "properties":{
+        "object_id":{"$ref":"common.schema.json#/$defs/id"},
+        "kind":{"enum":["text","image","shape","freeform","chart","table","svg","group","line","icon","video","unknown"]},
+        "semantic_role":{"type":"string"},
+        "geometry":{"$ref":"common.schema.json#/$defs/rect"},
+        "z_index":{"type":"integer"},
+        "parent_id":{"$ref":"common.schema.json#/$defs/id"},
+        "child_ids":{"type":"array","uniqueItems":true,"items":{"$ref":"common.schema.json#/$defs/id"}},
+        "text":{"type":"object","additionalProperties":false,"required":["content"],"properties":{"content":{"type":"string"},"style":{"$ref":"#/$defs/text_style"},"fit_mode":{"enum":["shrink","resize_shape","wrap","clip","unknown"]}}},
+        "shape_type":{"enum":["rect","round_rect","ellipse","line","arrow","chevron","triangle","custom","other"]},
+        "fill":{"$ref":"#/$defs/fill"},
+        "stroke":{"$ref":"#/$defs/stroke"},
+        "image":{"type":"object","additionalProperties":false,"required":["asset_ref"],"properties":{"asset_ref":{"type":"string"},"crop":{"$ref":"common.schema.json#/$defs/rect"},"focal_point":{"$ref":"common.schema.json#/$defs/point"},"transparency":{"type":"number","minimum":0,"maximum":1},"remove_background":{"type":"boolean"}}},
+        "asset_ref":{"type":"string"},
+        "evidence_refs":{"type":"array","items":{"$ref":"common.schema.json#/$defs/id"}},
+        "editability":{"enum":["native_editable","partially_editable","raster_only","unknown"]},
+        "intended_overlap":{"type":"boolean"},
+        "clip_behavior":{"enum":["none","inside_shape","slide_edge","mask","unknown"]},
+        "provenance":{"$ref":"common.schema.json#/$defs/provenance"},
+        "uncertainty":{"$ref":"common.schema.json#/$defs/uncertainty"},
+        "alt_text":{"type":"string"}
+      }
+    }
+  }
+}
