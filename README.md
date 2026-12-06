@@ -61,6 +61,21 @@ Run the full test suite:
 
 CI validates schemas, tests, mapping plans, PPTX compilation, OOXML package structure, LibreOffice rendering, Visual QA, AIE measurements and deterministic pixel regression.
 
+## Aesthetic Intelligence Engine V1
+- [AIE architecture and scoring boundaries](aesthetic-engine/README.md)
+- [Machine-readable AIE rules](aesthetic-engine/rules.v1.json)
+- [Premium editorial profile](aesthetic-engine/profiles/premium-editorial.json)
+- [AIE evaluator](validators/aesthetic_qa.py)
+- [AIE fixture](examples/aesthetic-qa/demo-document.json)
+
+Run locally:
+
+```bash
+python validators/aesthetic_qa.py examples/aesthetic-qa/demo-document.json --profile aesthetic-engine/profiles/premium-editorial.json --output /tmp/aesthetic-report.json
+```
+
+AIE reports measurable typography, layout grammar, information-density and declared-color indicators. It deliberately does not produce an overall beauty score.
+
 ## Evidence and scoring boundaries
 - Geometry and overlap checks are bounding-box heuristics.
 - Text overflow is an estimate; font metrics and line shaping affect actual results.
