@@ -1,0 +1,21 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://evolutionwayen.github.io/ppt-reconstruction-engine/schemas/slide.schema.json",
+  "title":"Presentation Slide",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["slide_id","index","role","intent","objects"],
+  "properties":{
+    "slide_id":{"$ref":"common.schema.json#/$defs/id"},
+    "index":{"type":"integer","minimum":1},
+    "role":{"enum":["cover","agenda","thesis","context","evidence","explanation","comparison","process","case_study","recommendation","transition","summary","closing","appendix","other"]},
+    "intent":{"type":"object","additionalProperties":false,"required":["primary_message"],"properties":{"primary_message":{"type":"string","minLength":1},"supporting_points":{"type":"array","items":{"type":"string"}},"narrative_function":{"type":"string"},"density_profile":{"enum":["L1","L2","L3","adaptive","unspecified"]},"visual_intensity":{"enum":["quiet","moderate","strong","peak","unspecified"]}}},
+    "canvas_override":{"type":"object","additionalProperties":false,"properties":{"width_in":{"type":"number","exclusiveMinimum":0},"height_in":{"type":"number","exclusiveMinimum":0}}},
+    "grid":{"type":"object","additionalProperties":false,"properties":{"columns":{"type":"integer","minimum":1},"rows":{"type":"integer","minimum":1},"gutter":{"type":"number","minimum":0},"margin":{"type":"number","minimum":0},"baseline_grid":{"type":"number","exclusiveMinimum":0}}},
+    "background":{"$ref":"object.schema.json#/$defs/fill"},
+    "objects":{"type":"array","items":{"$ref":"object.schema.json#/$defs/design_object"}},
+    "evidence_refs":{"type":"array","uniqueItems":true,"items":{"$ref":"common.schema.json#/$defs/id"}},
+    "qa_expectations":{"type":"array","items":{"type":"string"}},
+    "notes":{"type":"string"}
+  }
+}
