@@ -4,7 +4,7 @@ AIE evaluates design evidence; it is not a subjective beauty oracle. It consumes
 
 ## Evaluation contract
 
-- Input: `{model_version, objects}`, optional `slide` metadata and profile JSON.
+- Input: `{model_version, objects}`, optional profile JSON and brand-token JSON (`tokens.colors`, `tokens.typography`).
 - Output: dimension-level measured scores, rule findings, object-level evidence, confidence, and review requirements.
 - Technical layout safety remains owned by Visual QA. AIE does not duplicate or override its pass/fail gate.
 - Deterministic metrics are not expert taste. Composition quality, narrative hierarchy, image focal-point protection, brand fit, and overall aesthetic quality remain `not_scored` until calibrated against expert-labelled cases.
@@ -24,7 +24,7 @@ AIE evaluates design evidence; it is not a subjective beauty oracle. It consumes
 ## Run
 
 ```bash
-python validators/aesthetic_qa.py examples/aesthetic-qa/demo-document.json --profile aesthetic-engine/profiles/premium-editorial.json --output /tmp/aesthetic-report.json
+python validators/aesthetic_qa.py examples/aesthetic-qa/demo-document.json --brand examples/aesthetic-qa/demo-brand.json --profile aesthetic-engine/profiles/premium-editorial.json --output /tmp/aesthetic-report.json
 python -m unittest discover -s tests -v
 ```
 
