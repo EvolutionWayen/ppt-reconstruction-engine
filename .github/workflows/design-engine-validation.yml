@@ -9,6 +9,7 @@ on:
       - "examples/**"
       - "powerpoint-mapping/**"
       - "pptx_compiler/**"
+      - "renderers/**"
       - ".github/workflows/design-engine-validation.yml"
       - "README.md"
   pull_request:
@@ -19,6 +20,7 @@ on:
       - "examples/**"
       - "powerpoint-mapping/**"
       - "pptx_compiler/**"
+      - "renderers/**"
       - ".github/workflows/design-engine-validation.yml"
       - "README.md"
 
@@ -30,8 +32,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install LibreOffice renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-impress poppler-utils
       - name: Install validation and PPTX dependencies
-        run: python -m pip install --upgrade jsonschema python-pptx lxml
+        run: python -m pip install --upgrade jsonschema python-pptx lxml pillow
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Validate JSON Schemas and fixtures
@@ -48,3 +54,7 @@ jobs:
         run: |
           python validators/pptx_package.py "$RUNNER_TEMP/compiler-demo.pptx" --output "$RUNNER_TEMP/package-report.json"
           python -c "import json, pathlib; r=json.loads(pathlib.Path('$RUNNER_TEMP/package-report.json').read_text()); assert r['slide_count'] == 1, r; s=r['slides'][0]; assert s['native_shapes'] == 3 and s['connectors'] == 1 and s['text_runs'] == 2, r"
+      - name: Render PPTX using LibreOffice
+        run: |
+          python -m renderers.libreoffice "$RUNNER_TEMP/compiler-demo.pptx" "$RUNNER_TEMP/rendered" --report "$RUNNER_TEMP/render-report.json"
+          python -c "import json, pathlib; r=json.loads(pathlib.Path('$RUNNER_TEMP/render-report.json').read_text()); assert r['status'] == 'rendered' and len(r['pages']) == 1, r; p=r['pages'][0]; assert p['width_px'] > 0 and p['height_px'] > 0, r"
