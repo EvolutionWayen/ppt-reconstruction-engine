@@ -1,0 +1,22 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://evolutionwayen.github.io/ppt-reconstruction-engine/schemas/brand.schema.json",
+  "title":"Brand DNA and Design Tokens",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","brand_id","name","constraints"],
+  "properties":{
+    "schema_version":{"const":"0.1.0"},
+    "brand_id":{"$ref":"common.schema.json#/$defs/id"},
+    "name":{"type":"string"},
+    "source_authority":{"type":"string"},
+    "constraints":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["constraint_id","class","description"],"properties":{"constraint_id":{"$ref":"common.schema.json#/$defs/id"},"class":{"enum":["immutable","stable_grammar","flexible_expression"]},"description":{"type":"string"},"source_ref":{"type":"string"},"severity":{"enum":["must","should","may"]}}}},
+    "tokens":{"type":"object","additionalProperties":false,"properties":{
+      "colors":{"type":"object","additionalProperties":{"$ref":"common.schema.json#/$defs/color"}},
+      "typography":{"type":"object","additionalProperties":{"type":"object","additionalProperties":false,"properties":{"font_family":{"type":"string"},"weight":{"type":"string"},"size_pt":{"type":"number","exclusiveMinimum":0}}}},
+      "geometry":{"type":"object","additionalProperties":false,"properties":{"corner_radius_pt":{"type":"number","minimum":0},"line_weight_pt":{"type":"number","minimum":0},"spacing_unit_pt":{"type":"number","exclusiveMinimum":0}}},
+      "imagery":{"type":"object","additionalProperties":false,"properties":{"style":{"type":"string"},"prohibited_treatments":{"type":"array","items":{"type":"string"}}}},
+      "iconography":{"type":"object","additionalProperties":false,"properties":{"style":{"type":"string"},"stroke_weight":{"type":"string"}}}
+    }},
+    "scenario_overrides":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["scenario"],"properties":{"scenario":{"type":"string"},"token_overrides":{"type":"object"},"notes":{"type":"string"}}}}
+  }
+}
