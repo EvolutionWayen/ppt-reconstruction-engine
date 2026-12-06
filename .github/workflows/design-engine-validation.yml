@@ -34,3 +34,7 @@ jobs:
         run: python validators/validate_object_schemas.py
       - name: Check mapping fixture JSON
         run: python -m json.tool examples/mapping-v1/mapping-request.json > /dev/null
+      - name: Execute mapping planner
+        run: |
+          python validators/powerpoint_mapping.py examples/mapping-v1/mapping-request.json --output "$RUNNER_TEMP/mapping-plan.json"
+          python -c "import json, pathlib; p=json.loads(pathlib.Path('$RUNNER_TEMP/mapping-plan.json').read_text()); assert p['status'] == 'planned', p"
