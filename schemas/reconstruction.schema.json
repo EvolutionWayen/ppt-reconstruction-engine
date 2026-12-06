@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://evolutionwayen.github.io/ppt-reconstruction-engine/schemas/reconstruction.schema.json",
+  "title":"Screenshot Reconstruction Manifest",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","reconstruction_id","source_image","canvas","regions","object_hypotheses"],
+  "properties":{
+    "schema_version":{"const":"0.1.0"},
+    "reconstruction_id":{"$ref":"common.schema.json#/$defs/id"},
+    "source_image":{"type":"object","additionalProperties":false,"required":["asset_ref","width_px","height_px"],"properties":{"asset_ref":{"type":"string"},"width_px":{"type":"integer","minimum":1},"height_px":{"type":"integer","minimum":1},"source_ref":{"type":"string"},"captured_at":{"type":"string","format":"date-time"},"rights_status":{"enum":["owned","licensed","public_domain","unknown","restricted"]}}},
+    "canvas":{"$ref":"common.schema.json#/$defs/rect"},
+    "global_style_observations":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["category","observation"],"properties":{"category":{"enum":["grid","palette","typography","imagery","effects","hierarchy","brand","other"]},"observation":{"type":"string"},"interpretation":{"type":"string"},"confidence":{"$ref":"common.schema.json#/$defs/confidence"}}}},
+    "regions":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["region_id","geometry","region_type"],"properties":{"region_id":{"$ref":"common.schema.json#/$defs/id"},"geometry":{"$ref":"common.schema.json#/$defs/rect"},"region_type":{"enum":["text","image","shape","chart","table","background","decoration","composite","unknown"]},"description":{"type":"string"}}}},
+    "object_hypotheses":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["object_id","candidate_kind","geometry","confidence","provenance"],"properties":{"object_id":{"$ref":"common.schema.json#/$defs/id"},"candidate_kind":{"enum":["text","image","shape","freeform","chart","table","svg","group","line","icon","unknown"]},"geometry":{"$ref":"common.schema.json#/$defs/rect"},"confidence":{"$ref":"common.schema.json#/$defs/confidence"},"alternative_kinds":{"type":"array","items":{"type":"string"}},"proposed_editability":{"enum":["native_editable","partially_editable","raster_only","unknown"]},"provenance":{"$ref":"common.schema.json#/$defs/provenance"},"notes":{"type":"string"}}}},
+    "layer_edges":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["behind","in_front"],"properties":{"behind":{"$ref":"common.schema.json#/$defs/id"},"in_front":{"$ref":"common.schema.json#/$defs/id"},"relation":{"enum":["overlap","occludes","contains","masked_by","unknown"]},"intentional":{"type":"boolean"}}}},
+    "unresolved_questions":{"type":"array","items":{"type":"string"}},
+    "target_renderer":{"type":"string"}
+  }
+}
