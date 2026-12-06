@@ -1,0 +1,112 @@
+{
+  "model_version": "2.0.0",
+  "object_id": "headline-001",
+  "kind": "text",
+  "semantic_role": "headline",
+  "geometry": {
+    "coordinate_space": "normalized_canvas",
+    "bounds": {
+      "x": 0.08,
+      "y": 0.1,
+      "width": 0.72,
+      "height": 0.18
+    },
+    "transform": {
+      "rotation_deg": 0
+    },
+    "anchor": "top_left"
+  },
+  "layer": {
+    "z_index": 20,
+    "render_order": 4,
+    "locked": false,
+    "hidden": false
+  },
+  "relationships": [
+    {
+      "type": "overlaps",
+      "target_id": "hero-image-001",
+      "intentional": true,
+      "description": "Headline overlays image in a clear negative-space region",
+      "confidence": 0.94
+    }
+  ],
+  "payload": {
+    "paragraphs": [
+      {
+        "alignment": "left",
+        "runs": [
+          {
+            "text": "把复杂信息，变成清晰决策",
+            "font_family": "Aptos Display",
+            "font_size_pt": 32,
+            "font_weight": "bold",
+            "color": "#FFFFFF"
+          }
+        ],
+        "line_spacing": {
+          "mode": "multiple",
+          "value": 1
+        },
+        "space_after_pt": 0
+      }
+    ],
+    "fit_mode": "none",
+    "vertical_alignment": "middle",
+    "autofit": false,
+    "insets_pt": {
+      "top_pt": 0,
+      "right_pt": 0,
+      "bottom_pt": 0,
+      "left_pt": 0
+    }
+  },
+  "style": {
+    "opacity": 1,
+    "blend_mode": "normal"
+  },
+  "effects": [
+    {
+      "type": "shadow",
+      "enabled": true,
+      "color": "#000000",
+      "opacity": 0.28,
+      "blur_pt": 8,
+      "distance_pt": 2,
+      "angle_deg": 45
+    }
+  ],
+  "constraints": {
+    "keep_inside_canvas": true,
+    "protect_subject_regions": true,
+    "allow_crop": false,
+    "allow_rasterization": false
+  },
+  "powerpoint_mapping": {
+    "target_kind": "sp",
+    "strategy": "native",
+    "ooxml_element_hint": "p:sp",
+    "expected_loss": "none"
+  },
+  "editability": {
+    "level": "fully_native",
+    "assessment": "declared",
+    "editable_parts": [
+      "paragraphs",
+      "text runs",
+      "position",
+      "fill"
+    ],
+    "non_editable_parts": [],
+    "rasterized_ratio": 0,
+    "losses": []
+  },
+  "provenance": {
+    "kind": "generated",
+    "description": "Illustrative V2 fixture"
+  },
+  "uncertainty": {
+    "status": "known",
+    "confidence": 1
+  }
+}
