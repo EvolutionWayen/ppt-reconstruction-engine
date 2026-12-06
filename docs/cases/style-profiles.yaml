@@ -1,0 +1,105 @@
+version: 1
+status: research-derived-proposed
+copyright_policy: abstract_principles_only_no_unlicensed_artwork_or_templates
+
+profiles:
+  enterprise_immersive:
+    display_name: "Enterprise Immersive"
+    inspiration_source: "Ruip public methods and cases"
+    best_for: [product_launch, corporate_strategy, investment_promotion, brand_presentation, exhibition]
+    narrative: [scene, thesis, evidence, solution, takeaway]
+    visual:
+      focal_points_per_slide: 1
+      imagery: [hero_scene, product_render, contextual_photography]
+      graphics: [technical_diagram, map, timeline, structured_frames]
+      motion: progressive_reveal
+      palette_policy: brand_first
+      background_policy: scene_dependent
+    risks: [over_decoration, fake_technology_aesthetic, motion_dependency]
+    avoid: [generic_blue_glow_on_every_slide, irrelevant_3d]
+
+  analytical_style_breakdown:
+    display_name: "Analytical Style Breakdown"
+    inspiration_source: "Pangmen Zuodao public design breakdowns"
+    best_for: [reference_reconstruction, style_transfer, single_slide_redesign, visual_audit]
+    workflow: [content_extraction, hierarchy_rebuild, layout_skeleton, style_mapping, detail_refinement, regression_check]
+    extract:
+      - palette
+      - typography
+      - grid
+      - spacing
+      - line_language
+      - shape_language
+      - image_treatment
+      - density
+      - slide_rhythm
+    evidence_required: true
+    confidence_required: true
+    risks: [surface_level_imitation, decoration_before_logic]
+    avoid: [unverified_exact_style_tokens, unauthorized_fonts_or_assets]
+
+  flat_explainer:
+    display_name: "Flat Explainer"
+    inspiration_source: "Wo Dong Ge P / Awen public works"
+    best_for: [training, explainer, tutorial, public_education, internal_campaign]
+    narrative: [problem, character_action, principle, example, result]
+    visual:
+      illustration: flat_original_character_system
+      contrast: high
+      layout: one_concept_one_diagram
+      components: [speech_bubble, step_card, comparison, comic_sequence, action_arrow]
+      copy: concise_conversational
+    risks: [excessive_humor, childish_tone, character_over_content]
+    avoid: [copying_signature_character_or_illustration, sacrificing_accuracy]
+
+  practical_learning_deck:
+    display_name: "Practical Learning Deck"
+    inspiration_source: "Qiuye PPT public teaching methods"
+    best_for: [workplace_training, education, internal_reporting, reusable_deck]
+    narrative: [objective, concept, procedure, example, exercise, summary]
+    visual:
+      grid: consistent
+      hierarchy: explicit
+      image_treatment: [local, full_bleed, integrated]
+      tables: minimal_rules_clear_grouping
+      charts: data_first
+      components: [title, chapter, concept, process, comparison, exercise, checklist]
+    risks: [template_monotony, insufficient_focal_hierarchy]
+    avoid: [shrinking_text_to_fit, forcing_all_slides_into_cards]
+
+selection:
+  rules:
+    - condition: "stage_or_brand_launch_context"
+      primary: enterprise_immersive
+    - condition: "reference_deck_or_style_reconstruction"
+      primary: analytical_style_breakdown
+    - condition: "knowledge_explanation_or_tutorial"
+      primary: flat_explainer
+    - condition: "repeatable_teaching_or_workplace_training"
+      primary: practical_learning_deck
+    - condition: "dense_executive_or_analytical_material"
+      primary: audience_first_information_design
+  mixing:
+    require_primary_profile: true
+    require_secondary_scope: true
+    require_shared_tokens: [typography, grid, palette, line_width]
+    prohibit_unscoped_mixing: true
+
+quality_gates:
+  hard_fail:
+    - text_outside_slide
+    - text_collides_with_image_subject
+    - critical_content_occluded_or_clipped
+    - data_or_units_changed
+    - font_substitution_breaks_hierarchy
+    - pptx_package_unopenable
+    - unauthorized_protected_assets
+  score_weights:
+    narrative_and_audience: 15
+    information_structure: 15
+    style_fidelity: 20
+    aesthetics: 15
+    readability: 10
+    editability: 10
+    technical_integrity: 10
+    evidence_and_rights: 5
