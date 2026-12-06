@@ -1,0 +1,156 @@
+schema_version: "1.0"
+registry_name: "Chinese PPT Visual Case Library"
+last_verified: "2026-12-06"
+rights_policy:
+  default_status: "link_only"
+  rule: "Do not mirror or redistribute third-party slide screenshots, decks, illustrations, logos, photographs, or templates without explicit permission."
+  allowed_learning: ["composition", "hierarchy", "grid", "color relationships", "information encoding", "narrative rhythm"]
+  prohibited_reuse: ["complete slide reproduction", "distinctive character artwork", "brand marks", "photography", "template source files", "unlicensed fonts"]
+cases:
+  - case_id: "ruip-huawei-solar-2023"
+    creator: "锐普 PPT"
+    title: "华为智能光伏战略及新品发布会"
+    source_url: "https://www.rapidesign.cn/case/148.html"
+    source_type: "official"
+    project_type: "product_launch"
+    page_count: 18
+    page_roles: ["launch_cover", "solution_narrative", "technology_explainer", "product_scene"]
+    observed_tokens: ["发布会主题视觉", "科技品牌叙事", "解决方案表达"]
+    inferred_rules: ["品牌识别与主题隐喻协同", "技术内容先建立认知框架再展开细节"]
+    confidence: "medium"
+    rights_status: "permission_required"
+    local_asset: null
+  - case_id: "ruip-byd-leopard8"
+    creator: "锐普 PPT"
+    title: "比亚迪方程豹豹8发布会"
+    source_url: "https://www.rapidesign.cn/case/219.html"
+    source_type: "official"
+    project_type: "product_launch"
+    page_count: 160
+    page_roles: ["product_hero", "feature_explainer", "scenario_story", "chapter_transition"]
+    observed_tokens: ["产品发布会", "长篇演示一致性", "PPT 2.0"]
+    inferred_rules: ["建立产品英雄页与技术说明页的节奏交替"]
+    confidence: "medium"
+    rights_status: "permission_required"
+    local_asset: null
+  - case_id: "ruip-huawei-mbbf-2022"
+    creator: "锐普 PPT"
+    title: "2022 华为 MBBF"
+    source_url: "https://www.rapidesign.cn/case/144.html"
+    source_type: "official"
+    project_type: "technology_forum"
+    page_count: 33
+    page_roles: ["industry_trend", "strategy", "technology_explainer", "data"]
+    observed_tokens: ["科技通讯主题", "论坛发布会"]
+    inferred_rules: ["抽象技术主题需转化为可快速识别的视觉结构"]
+    confidence: "low"
+    rights_status: "permission_required"
+    local_asset: null
+  - case_id: "ruip-official-case-index"
+    creator: "锐普 PPT"
+    title: "官方案例总览"
+    source_url: "https://www.rapidesign.cn/case.html"
+    source_type: "official"
+    project_type: "multi_industry_portfolio"
+    page_roles: ["multi_case_reference"]
+    observed_tokens: ["政府招商", "新能源", "科技通讯", "制造", "医疗", "汽车", "金融保险", "高校"]
+    inferred_rules: ["按行业与任务类型建立案例检索维度"]
+    confidence: "high"
+    rights_status: "link_only"
+    local_asset: null
+  - case_id: "pangmen-tech-style-two-slides"
+    creator: "旁门左道 PPT / 邵云蛟"
+    title: "科技风两页设计拆解"
+    source_url: "https://www.pptfans.cn/695649.html"
+    source_type: "repost"
+    project_type: "style_breakdown"
+    page_roles: ["source_diagnosis", "style_specification", "information_recomposition", "final_design"]
+    observed_tokens: ["前后对比", "配色字体规范", "内容逻辑优先"]
+    inferred_rules: ["先内容结构后视觉装饰", "用少量稳定视觉变量建立风格一致性"]
+    confidence: "medium"
+    rights_status: "link_only"
+    local_asset: null
+  - case_id: "pangmen-2025-portfolio"
+    creator: "旁门左道 PPT"
+    title: "2025 上半年定制案例合集"
+    source_url: "https://www.bilibili.com/video/BV18CpEzLEtU/"
+    source_type: "creator"
+    project_type: "multi_client_portfolio"
+    page_roles: ["enterprise_launch", "university", "corporate_presentation"]
+    observed_tokens: ["多客户项目展示", "发布会与高校场景"]
+    inferred_rules: ["同一设计质量标准下进行场景化视觉适配"]
+    confidence: "medium"
+    rights_status: "link_only"
+    local_asset: null
+  - case_id: "simon-awen-wordcloud"
+    creator: "Simon_阿文"
+    title: "《我懂个P》文字云制作攻略"
+    source_url: "https://www.zcool.com.cn/work/ZMTYyODM2NDg=.html?lng=zh"
+    source_type: "creator"
+    project_type: "visual_explainer"
+    page_roles: ["tutorial", "step_by_step", "visual_result"]
+    observed_tokens: ["文字云", "步骤图解", "视觉化教程"]
+    inferred_rules: ["将操作步骤映射为连续的视觉动作"]
+    confidence: "medium"
+    rights_status: "link_only"
+    local_asset: null
+  - case_id: "simon-awen-exhibition-2020"
+    creator: "Simon_阿文"
+    title: "我，一个做PPT的个人作品展"
+    source_url: "https://www.geekpark.net/news/271083"
+    source_type: "media"
+    project_type: "design_exhibition"
+    page_roles: ["flat_explainer", "character_narrative", "comic_diagram"]
+    observed_tokens: ["扁平化", "黄黑配色", "火柴人", "漫画式表达"]
+    inferred_rules: ["角色与动作可承载知识叙事，但必须重新原创角色资产"]
+    confidence: "high"
+    rights_status: "link_only"
+    local_asset: null
+  - case_id: "simon-awen-creator-interview"
+    creator: "Simon_阿文"
+    title: "利器访谈"
+    source_url: "https://liqi.io/simon/"
+    source_type: "media"
+    project_type: "creator_method_context"
+    page_roles: ["method_context"]
+    observed_tokens: ["信息可视化", "跨界创作", "PPT教程"]
+    inferred_rules: ["将工具教学转化为可玩、可探索的视觉表达"]
+    confidence: "medium"
+    rights_status: "link_only"
+    local_asset: null
+  - case_id: "qiuye-soft-enterprise-deck"
+    creator: "秋叶 PPT"
+    title: "做了一份超柔软的PPT，甲方的心都化了"
+    source_url: "https://freewechat.com/profile/MjM5MDgxNjc0MA%3D%3D"
+    source_type: "repost_index"
+    project_type: "enterprise_presentation"
+    page_roles: ["cover", "transition", "profile", "image_text"]
+    observed_tokens: ["四类企业宣传页面", "柔和视觉表达"]
+    inferred_rules: ["页面角色差异化与整套风格一致性并重"]
+    confidence: "low"
+    rights_status: "link_only"
+    local_asset: null
+  - case_id: "qiuye-uestc-workshop"
+    creator: "秋叶 PPT"
+    title: "高校教师 PPT 技能提升工作坊"
+    source_url: "https://new1.uestc.edu.cn/?Id=90545&n=UestcNews.Front.DocumentV2.ArticlePage"
+    source_type: "institution"
+    project_type: "teaching_workshop"
+    page_roles: ["cover", "agenda", "transition", "content"]
+    observed_tokens: ["排版", "色彩", "字体", "图片处理", "页面类型训练"]
+    inferred_rules: ["教学型演示应按学习目标组织页面角色与练习节奏"]
+    confidence: "high"
+    rights_status: "link_only"
+    local_asset: null
+  - case_id: "qiuye-media-enterprise-deck"
+    creator: "秋叶 PPT"
+    title: "秋叶 PPT × 大型国企：媒体融合发展"
+    source_url: "https://docs.cn-healthcare.com/sharedoc/src_files/20210914/4431586c1d026fd469d9c61b125c9c7f.pdf#page=56"
+    source_type: "public_pdf"
+    project_type: "enterprise_transformation"
+    page_roles: ["cover", "stage_model", "platform_showcase"]
+    observed_tokens: ["黑红商务风", "三阶段分栏", "显著数字", "设备界面"]
+    inferred_rules: ["阶段演进可采用编号分栏与明确的视觉分隔"]
+    confidence: "medium"
+    rights_status: "link_only"
+    local_asset: null
