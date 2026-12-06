@@ -32,8 +32,6 @@ Both share a design ontology, intermediate representation (IR), brand constraint
 - [PPTX MVP fixture](examples/pptx-mvp/demo-document.json).
 
 ## Visual QA & Regression Engine V1
-This layer deliberately separates deterministic technical checks from subjective design judgment.
-
 - [Visual QA documentation](visual-qa/README.md)
 - [Object-level layout QA](validators/visual_qa.py)
 - [Pixel regression comparison](validators/visual_regression.py)
@@ -41,26 +39,35 @@ This layer deliberately separates deterministic technical checks from subjective
 - [Regression test suite](tests/test_visual_regression.py)
 - [QA fixture](examples/visual-qa/demo-document.json)
 
-Run locally:
+## Aesthetic Intelligence Engine (AIE) V1
+AIE separates deterministic design measurements from subjective expert judgment. It does not produce a misleading aggregate beauty score.
 
-```bash
-python -m pip install jsonschema python-pptx lxml pillow
-python -m unittest discover -s tests -v
-python validators/validate_object_schemas.py
-python validators/visual_qa.py examples/visual-qa/demo-document.json --output /tmp/visual-qa.json
-python -m pptx_compiler.cli examples/pptx-mvp/demo-document.json /tmp/compiler-demo.pptx
-python validators/pptx_package.py /tmp/compiler-demo.pptx
-python -m renderers.libreoffice /tmp/compiler-demo.pptx /tmp/rendered
-python validators/visual_regression.py /tmp/reference.png /tmp/rendered/compiler-demo-slide-1.png --diff /tmp/diff.png
-```
+- [AIE architecture and limitations](aesthetic-engine/README.md)
+- [Machine-readable rule registry](aesthetic-engine/rules.v1.json)
+- [Corporate report profile](aesthetic-engine/profiles/corporate-report.json)
+- [AIE analyzer](validators/aesthetic_qa.py)
+- [AIE tests](tests/test_aesthetic_qa.py)
+- [AIE fixture](examples/aesthetic-qa/demo-document.json)
 
-CI validates schemas, tests, mapping plans, PPTX compilation, OOXML package structure, LibreOffice rendering, object-level QA and a deterministic identical-image regression baseline.
+Run AIE locally:
+
+    python validators/aesthetic_qa.py examples/aesthetic-qa/demo-document.json --brand examples/aesthetic-qa/demo-brand.json --profile aesthetic-engine/profiles/corporate-report.json --output /tmp/aie-report.json
+
+Run the full test suite:
+
+    python -m pip install jsonschema python-pptx lxml pillow
+    python -m unittest discover -s tests -v
+    python validators/validate_object_schemas.py
+
+CI validates schemas, tests, mapping plans, PPTX compilation, OOXML package structure, LibreOffice rendering, Visual QA, AIE measurements and deterministic pixel regression.
 
 ## Evidence and scoring boundaries
-- Geometry and overlap checks are deterministic bounding-box heuristics.
-- Text overflow is an estimate; font metrics and line shaping can change actual results.
-- Pixel regression is sensitive to renderer version, fonts, antialiasing, DPI and export settings.
-- The engine does not yet score subjective aesthetics, semantic hierarchy, brand fit, or image focal-point obstruction.
-- A passing LibreOffice render does not certify Microsoft PowerPoint round-trip editability or pixel equivalence.
+- Geometry and overlap checks are bounding-box heuristics.
+- Text overflow is an estimate; font metrics and line shaping affect actual results.
+- AIE composition, density, typography and color metrics are measurements, not perceptual truth.
+- Brand-token exact matching does not understand approved tints or semantic exceptions.
+- Subjective hierarchy, balance, reading path, image focal-point protection and art direction require expert/vision review.
+- Pixel regression depends on renderer version, fonts, antialiasing, DPI and export settings.
+- LibreOffice rendering and OOXML inspection do not certify Microsoft PowerPoint round-trip editability.
 
-Do not represent heuristic layout scores as expert aesthetic judgments. Distinguish proposed, implemented, tested and validated behavior.
+Do not represent heuristic metrics as expert aesthetic judgments. Distinguish proposed, implemented, tested and validated behavior.
