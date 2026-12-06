@@ -1,10 +1,28 @@
 {
-  "schema_version":"1.0.0","engine":"AIE","lifecycle":"proposed",
-  "rules":[
-    {"rule_id":"AIE-GEO-001","dimension":"composition","method":"normalized_bounds","severity":"error","status":"proposed","evidence_required":["object_id","bounds"]},
-    {"rule_id":"AIE-TYPE-001","dimension":"typography","method":"distinct_font_size_levels","severity":"warning","status":"proposed","evidence_required":["object_ids","observed_levels","threshold"]},
-    {"rule_id":"AIE-COLOR-001","dimension":"brand_fidelity","method":"exact_brand_token_comparison","severity":"info","status":"proposed","evidence_required":["observed_colors","brand_tokens"]},
-    {"rule_id":"AIE-COLOR-002","dimension":"color","method":"wcag_contrast_ratio_explicit_solid_background","severity":"warning","status":"proposed","evidence_required":["text_object_id","background_object_id","contrast_ratio"]}
+  "rules_version": "1.0.0",
+  "engine": "AIE",
+  "dimensions": {
+    "typography": ["AIE-TYP-001", "AIE-TYP-002"],
+    "layout_grammar": ["AIE-LAY-001", "AIE-LAY-002"],
+    "information_density": ["AIE-DEN-001"],
+    "color_system": ["AIE-COL-001"],
+    "composition": [],
+    "asset_quality": [],
+    "brand_fidelity": []
+  },
+  "rules": [
+    {"id":"AIE-TYP-001","status":"tested","severity":"review","description":"Flag an extreme font-size scale ratio when multiple explicit sizes exist."},
+    {"id":"AIE-TYP-002","status":"tested","severity":"info","description":"Report text runs without explicit font size or family as incomplete typographic evidence."},
+    {"id":"AIE-LAY-001","status":"tested","severity":"info","description":"Measure common left/top alignment clusters among visible normalized objects."},
+    {"id":"AIE-LAY-002","status":"tested","severity":"review","description":"Flag inconsistent outer margins when enough objects touch the same canvas edges."},
+    {"id":"AIE-DEN-001","status":"tested","severity":"info","description":"Report visible object count and union-independent summed occupied-area ratio; overlaps may inflate this estimate."},
+    {"id":"AIE-COL-001","status":"tested","severity":"info","description":"Report distinct declared solid colors; gradients and image pixels are not sampled."}
   ],
-  "scoring_policy":{"aggregate_aesthetic_score":false,"deterministic_metrics_are_not_subjective_scores":true,"subjective_dimensions_require_expert_review":true}
+  "subjective_dimensions": {
+    "composition": "expert_review_required",
+    "semantic_hierarchy": "expert_review_required",
+    "asset_quality": "expert_review_required",
+    "brand_fidelity": "brand_profile_and_expert_review_required",
+    "overall_aesthetic_quality": "not_scored"
+  }
 }
