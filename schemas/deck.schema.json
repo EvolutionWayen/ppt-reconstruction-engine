@@ -1,0 +1,23 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://evolutionwayen.github.io/ppt-reconstruction-engine/schemas/deck.schema.json",
+  "title":"Presentation Deck",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","deck_id","title","mode","canvas","slides"],
+  "properties":{
+    "schema_version":{"const":"0.1.0"},
+    "deck_id":{"$ref":"common.schema.json#/$defs/id"},
+    "title":{"type":"string","minLength":1},
+    "description":{"type":"string"},
+    "mode":{"enum":["create","reconstruct","hybrid"]},
+    "language":{"type":"string","default":"zh-CN"},
+    "audience":{"type":"object","additionalProperties":false,"properties":{"primary":{"type":"string"},"knowledge_level":{"enum":["general","informed","expert","unknown"]},"viewing_context":{"enum":["projector","desktop","mobile","print","mixed","unknown"]}}},
+    "communication_goal":{"type":"object","additionalProperties":false,"required":["purpose"],"properties":{"purpose":{"type":"string"},"desired_action":{"type":"string"},"decision_to_support":{"type":"string"},"success_criteria":{"type":"array","items":{"type":"string"}}}},
+    "canvas":{"type":"object","additionalProperties":false,"required":["width_in","height_in","aspect_ratio"],"properties":{"width_in":{"type":"number","exclusiveMinimum":0},"height_in":{"type":"number","exclusiveMinimum":0},"aspect_ratio":{"type":"string"},"safe_area":{"$ref":"common.schema.json#/$defs/rect"}}},
+    "brand_ref":{"type":"string"},
+    "evidence_refs":{"type":"array","uniqueItems":true,"items":{"$ref":"common.schema.json#/$defs/id"}},
+    "slides":{"type":"array","minItems":1,"items":{"$ref":"slide.schema.json"}},
+    "metadata":{"type":"object","additionalProperties":true}
+  }
+}
