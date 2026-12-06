@@ -110,7 +110,7 @@ def main() -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
     plan = create_plan(request)
-    rendered = json.dumps(plan, ensure_ascii=False, indent=2) + "\\n"
+    rendered = json.dumps(plan, ensure_ascii=False, indent=2) + "\n"
     if args.output:
         args.output.write_text(rendered, encoding="utf-8")
     else:
