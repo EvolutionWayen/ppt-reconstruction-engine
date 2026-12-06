@@ -50,3 +50,18 @@ The V0.1 contracts remain intact for backward compatibility. V2 introduces a ric
 - [V2 text/layering fixture](examples/schema-v2/text-with-layering.json)
 
 V2 is a proposed contract, not yet a validated production format. JSON Schema checks structural shape only; semantic graph integrity, OOXML output, rendering fidelity, and actual editability require separate tests.
+
+### V2 semantic validation
+
+- [Document envelope schema](schemas/object-model-v2-document.schema.json)
+- [Semantic validator](validators/object_model_v2.py)
+- [Validator tests](tests/test_object_model_v2.py)
+
+Run semantic checks with:
+
+```bash
+python validators/object_model_v2.py path/to/object-model-v2-document.json
+python -m unittest tests/test_object_model_v2.py
+```
+
+The semantic validator complements JSON Schema by checking object references, group containment cycles, occlusion order, export target compatibility, crop bounds, and evidence required for fully-native editability claims. JSON Schema validation must still run separately.
