@@ -1,0 +1,17 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://evolutionwayen.github.io/ppt-reconstruction-engine/schemas/qa.schema.json",
+  "title":"Quality Assurance Report",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","qa_id","subject_ref","checks","overall_status"],
+  "properties":{
+    "schema_version":{"const":"0.1.0"},
+    "qa_id":{"$ref":"common.schema.json#/$defs/id"},
+    "subject_ref":{"type":"string"},
+    "checks":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["check_id","category","severity","status","description"],"properties":{"check_id":{"$ref":"common.schema.json#/$defs/id"},"category":{"enum":["content","narrative","geometry","typography","visual","brand","editability","package_integrity","renderer","accessibility"]},"severity":{"enum":["P0","P1","P2","info"]},"status":{"enum":["pass","fail","warning","not_applicable","not_run"]},"description":{"type":"string"},"object_refs":{"type":"array","items":{"$ref":"common.schema.json#/$defs/id"}},"evidence_refs":{"type":"array","items":{"$ref":"common.schema.json#/$defs/id"}},"expected":{},"actual":{},"remediation":{"type":"string"}}}},
+    "expert_review":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["criterion","assessment"],"properties":{"criterion":{"enum":["message_clarity","hierarchy","composition","balance","proportion","spacing","typography","color","imagery","originality","brand_fit","deck_rhythm"]},"assessment":{"enum":["excellent","good","adequate","weak","unacceptable","not_reviewed"]},"rationale":{"type":"string"},"reviewer":{"type":"string"}}}},
+    "overall_status":{"enum":["pass","pass_with_issues","fail","not_assessed"]},
+    "renderer":{"type":"string"},"rendered_at":{"type":"string","format":"date-time"},
+    "limitations":{"type":"array","items":{"type":"string"}}
+  }
+}
