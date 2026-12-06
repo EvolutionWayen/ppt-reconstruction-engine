@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evolutionwayen.github.io/ppt-reconstruction-engine/schemas/object-model-v2-document.schema.json",
+  "title": "Design Object Model 2.0 Document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "model_version",
+    "objects"
+  ],
+  "properties": {
+    "model_version": {
+      "const": "2.0.0"
+    },
+    "deck_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "object-v2.schema.json"
+      }
+    }
+  }
+}
