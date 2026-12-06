@@ -61,7 +61,7 @@ Run semantic checks with:
 
 ```bash
 python validators/object_model_v2.py path/to/object-model-v2-document.json
-python -m unittest tests/test_object_model_v2.py
+python -m unittest discover -s tests -v
 ```
 
 The semantic validator complements JSON Schema by checking object references, group containment cycles, occlusion order, export target compatibility, crop bounds, and evidence required for fully-native editability claims. JSON Schema validation must still run separately.
