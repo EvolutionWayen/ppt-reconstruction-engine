@@ -1,1 +1,34 @@
-# ppt-reconstruction-engine
+# PPT Reconstruction Engine
+
+A design-intelligence and engineering system for creating and reconstructing editable PowerPoint presentations.
+
+## Two workflows
+
+- **Creation Engine:** brief/source → evidence and narrative → visual encoding → slide plan → editable PPTX.
+- **Reconstruction Engine:** screenshot/reference → visual decomposition → object hypotheses → editable reconstruction plan → editable PPTX.
+
+Both share a design ontology, intermediate representation (IR), brand constraints, PowerPoint object model, compiler and quality assurance.
+
+## Repository map
+
+- [Original v2 source](docs/01-original-v2.md) — verbatim archived article.
+- [V2 review and upgrade plan](docs/02-v2-review-and-upgrade.md) — critical review and proposed improvements.
+- [V3 architecture](docs/03-v3-system-architecture.md) — dual-engine target architecture.
+- [Screenshot reconstruction method](docs/04-screenshot-to-editable-ppt.md).
+- [PowerPoint technical standards](docs/05-powerpoint-technical-standards.md).
+- [Quality assurance](docs/06-quality-assurance.md).
+- [AI operator Skill](SKILL.md).
+
+## Evidence and implementation policy
+
+This repository distinguishes source-archived claims, observations, inferences, proposals, implemented code, tested behavior and validated rules. Numeric thresholds in the source article remain source proposals until independently tested. Referenced local screenshots, telemetry, PPTX examples and code are not considered present unless separately committed.
+
+## Principles
+
+1. Preserve original source material.
+2. Separate observation, inference, proposal and verified fact.
+3. Prefer editable native PowerPoint objects over flattened slide images.
+4. Model meaning and relationships before visual styling.
+5. Evaluate aesthetics with both measurable checks and expert review.
+6. Validate rendered output in declared target environments.
+7. Never invent data, brand assets, test results or implementation status.
