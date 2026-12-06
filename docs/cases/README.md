@@ -12,6 +12,11 @@
 | 秋叶 PPT | 职场/教学场景、模板化方法、快速美化与标准化训练 | 可复用版式、图片处理、字体色彩规范 |
 
 ## 可视化案例入口
+- [07 视觉案例采集与标注协议](./07-visual-case-annotation-protocol.md)
+- [08 四流派同题复现基准](./08-case-reproduction-benchmark.md)
+- [09 公开案例来源扩展](./09-source-expansion-2026-12.md)
+- [页面标注 JSON Schema](../../schemas/case-annotation.schema.json)
+- [页面标注空白模板](../../examples/case-annotations/page-001.template.json)
 - [06 Visual Case Catalog：真实案例索引与逐案分析](./06-visual-case-catalog.md)
 - [机器可读案例注册表](./case-registry.yaml)
 
