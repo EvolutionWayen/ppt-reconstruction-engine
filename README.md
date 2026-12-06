@@ -17,6 +17,8 @@ Both share a design ontology, intermediate representation (IR), brand constraint
 - [Screenshot reconstruction method](docs/04-screenshot-to-editable-ppt.md).
 - [PowerPoint technical standards](docs/05-powerpoint-technical-standards.md).
 - [Quality assurance](docs/06-quality-assurance.md).
+- [Chinese PPT design case library](docs/cases/README.md) — research on Ruip, Pangmen Zuodao, Wo Dong Ge P and Qiuye PPT; includes real public cases, style rules, reproduction exercises and evaluation criteria.
+- [Style-system mapping](docs/cases/05-style-system-mapping.md) — converts public design methods into engine style profiles and evaluation logic.
 - [AI operator Skill](SKILL.md).
 
 ## Evidence and implementation policy
@@ -32,3 +34,4 @@ This repository distinguishes source-archived claims, observations, inferences, 
 5. Evaluate aesthetics with both measurable checks and expert review.
 6. Validate rendered output in declared target environments.
 7. Never invent data, brand assets, test results or implementation status.
+8. Learn abstract design principles from public examples; do not reproduce protected slide artwork, characters, templates, logos or assets without permission.
