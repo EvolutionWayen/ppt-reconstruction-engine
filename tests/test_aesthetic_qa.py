@@ -25,6 +25,13 @@ class AestheticQATests(unittest.TestCase):
         a=obj("a","text",payload={"paragraphs":[{"runs":[{"text":"X","color":"#112233","font_size_pt":20}]}]})
         r=analyze_document({"objects":[a]})
         self.assertEqual(r["scores"]["color_system"]["distinct_declared_solid_color_count"],1)
+    def test_brand_tokens_are_reported_as_partial_evidence(self):
+        a=obj("a","text",payload={"paragraphs":[{"runs":[{"text":"X","font_size_pt":20,"font_family":"Aptos","color":"#183B56"}]}]})
+        brand={"brand_id":"demo","tokens":{"colors":{"navy":"#183B56","white":"#FFFFFF"},"typography":{"body":{"font_family":"Aptos"}}}}
+        r=analyze_document({"objects":[a]},brand=brand)
+        result=r["scores"]["brand_fidelity"]
+        self.assertEqual(result["used_brand_color_count"],1)
+        self.assertEqual(result["unapproved_font_families"],[])
     def test_missing_font_declarations_are_reported(self):
         a=obj("a","text",payload={"paragraphs":[{"runs":[{"text":"body"}]}]})
         r=analyze_document({"objects":[a]})
