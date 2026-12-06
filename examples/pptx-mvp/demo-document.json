@@ -1,0 +1,54 @@
+{
+  "model_version": "2.0.0",
+  "deck_id": "compiler-mvp-demo",
+  "objects": [
+    {
+      "model_version": "2.0.0",
+      "object_id": "background-panel",
+      "kind": "shape",
+      "geometry": {"coordinate_space": "normalized_canvas", "bounds": {"x": 0.04, "y": 0.06, "width": 0.92, "height": 0.88}, "transform": {"rotation_deg": 0}},
+      "layer": {"z_index": 1, "render_order": 1},
+      "payload": {"preset": "rect", "fill": {"type": "solid", "color": "#10243A"}, "stroke": {"dash": "none"}},
+      "powerpoint_mapping": {"target_kind": "sp", "strategy": "native"},
+      "editability": {"level": "fully_native", "assessment": "declared"},
+      "provenance": {"kind": "generated", "description": "Compiler MVP fixture"},
+      "uncertainty": {"status": "known", "confidence": 1}
+    },
+    {
+      "model_version": "2.0.0",
+      "object_id": "demo-title",
+      "kind": "text",
+      "geometry": {"coordinate_space": "normalized_canvas", "bounds": {"x": 0.1, "y": 0.2, "width": 0.8, "height": 0.2}, "transform": {"rotation_deg": 0}},
+      "layer": {"z_index": 2, "render_order": 2},
+      "payload": {"paragraphs": [{"alignment": "left", "runs": [{"text": "从设计对象，到可编辑 PPTX", "font_family": "Aptos Display", "font_size_pt": 30, "font_weight": "bold", "color": "#FFFFFF"}]}], "vertical_alignment": "middle", "insets_pt": {"top_pt": 0, "right_pt": 0, "bottom_pt": 0, "left_pt": 0}},
+      "powerpoint_mapping": {"target_kind": "sp", "strategy": "native"},
+      "editability": {"level": "fully_native", "assessment": "declared"},
+      "provenance": {"kind": "generated", "description": "Compiler MVP fixture"},
+      "uncertainty": {"status": "known", "confidence": 1}
+    },
+    {
+      "model_version": "2.0.0",
+      "object_id": "demo-subtitle",
+      "kind": "text",
+      "geometry": {"coordinate_space": "normalized_canvas", "bounds": {"x": 0.1, "y": 0.43, "width": 0.75, "height": 0.16}, "transform": {"rotation_deg": 0}},
+      "layer": {"z_index": 3, "render_order": 3},
+      "payload": {"paragraphs": [{"alignment": "left", "runs": [{"text": "Native text  ·  Native shapes  ·  Verified package structure", "font_family": "Aptos", "font_size_pt": 16, "font_weight": "regular", "color": "#B8C8D8"}]}], "vertical_alignment": "middle"},
+      "powerpoint_mapping": {"target_kind": "sp", "strategy": "native"},
+      "editability": {"level": "fully_native", "assessment": "declared"},
+      "provenance": {"kind": "generated", "description": "Compiler MVP fixture"},
+      "uncertainty": {"status": "known", "confidence": 1}
+    },
+    {
+      "model_version": "2.0.0",
+      "object_id": "accent-rule",
+      "kind": "line",
+      "geometry": {"coordinate_space": "normalized_canvas", "bounds": {"x": 0.1, "y": 0.68, "width": 0.65, "height": 0.01}, "transform": {"rotation_deg": 0}},
+      "layer": {"z_index": 4, "render_order": 4},
+      "payload": {"start": {"x": 0.1, "y": 0.68}, "end": {"x": 0.75, "y": 0.68}, "connector_type": "straight", "stroke": {"color": "#D7A94B", "width_pt": 2.5}},
+      "powerpoint_mapping": {"target_kind": "cxnSp", "strategy": "native"},
+      "editability": {"level": "fully_native", "assessment": "declared"},
+      "provenance": {"kind": "generated", "description": "Compiler MVP fixture"},
+      "uncertainty": {"status": "known", "confidence": 1}
+    }
+  ]
+}
