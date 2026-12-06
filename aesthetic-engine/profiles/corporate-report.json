@@ -1,0 +1,9 @@
+{
+  "profile_id":"corporate-report","display_name":"Corporate Report","status":"proposed",
+  "intended_use":["executive_reporting","business_review","corporate_presentation"],
+  "thresholds":{"alignment_tolerance":0.012,"max_font_size_levels":5,"normal_text_contrast_reference":4.5},
+  "principles":{"grid":"consistent_alignment_and_repeatable_margins","typography":"small_coherent_scale_with_clear_role_hierarchy",
+    "color":"brand_first_with_controlled_semantic_accents","composition":"one_primary_visual_focus_per_slide",
+    "density":"content_density_must_follow_information_priority"},
+  "subjective_dimensions":["composition_balance","visual_hierarchy","reading_path","whitespace_quality","brand_aesthetic_fit"]
+}
