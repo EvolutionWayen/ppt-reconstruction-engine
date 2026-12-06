@@ -1,8 +1,8 @@
 {
   "model_version": "2.0.0",
   "objects": [
-    {"object_id":"title","kind":"text","geometry":{"coordinate_space":"normalized_canvas","bounds":{"x":0.08,"y":0.08,"width":0.84,"height":0.16}},"layer":{"z_index":2,"render_order":2},"payload":{"paragraphs":[{"runs":[{"text":"A clear point of view","font_family":"Aptos Display","font_size_pt":34,"font_weight":"bold","color":"#17243A"}]}]}},
-    {"object_id":"subtitle","kind":"text","geometry":{"coordinate_space":"normalized_canvas","bounds":{"x":0.08,"y":0.28,"width":0.72,"height":0.1}},"layer":{"z_index":3,"render_order":3},"payload":{"paragraphs":[{"runs":[{"text":"Evidence, hierarchy and restraint","font_family":"Aptos","font_size_pt":16,"color":"#566273"}]}]}},
-    {"object_id":"panel","kind":"shape","geometry":{"coordinate_space":"normalized_canvas","bounds":{"x":0.08,"y":0.48,"width":0.84,"height":0.34}},"layer":{"z_index":1,"render_order":1},"payload":{"preset":"rect","fill":{"color":"#F1F4F7"}}}
+    {"object_id":"title","kind":"text","geometry":{"coordinate_space":"normalized_canvas","bounds":{"x":0.08,"y":0.08,"width":0.84,"height":0.16}},"layer":{"z_index":2,"render_order":2},"payload":{"paragraphs":[{"runs":[{"text":"A clear point of view","font_family":"Aptos Display","font_size_pt":34,"font_weight":"bold","color":"#183B56"}]}]}},
+    {"object_id":"subtitle","kind":"text","geometry":{"coordinate_space":"normalized_canvas","bounds":{"x":0.08,"y":0.28,"width":0.72,"height":0.1}},"layer":{"z_index":3,"render_order":3},"payload":{"paragraphs":[{"runs":[{"text":"Evidence, hierarchy and restraint","font_family":"Aptos","font_size_pt":16,"color":"#506070"}]}]}},
+    {"object_id":"panel","kind":"shape","geometry":{"coordinate_space":"normalized_canvas","bounds":{"x":0.08,"y":0.48,"width":0.84,"height":0.34}},"layer":{"z_index":1,"render_order":1},"payload":{"preset":"rect","fill":{"color":"#FFFFFF"}}}
   ]
 }
