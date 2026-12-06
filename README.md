@@ -22,6 +22,10 @@ Both share a design ontology, intermediate representation (IR), brand constraint
 - [Style-system mapping](docs/cases/05-style-system-mapping.md) — converts public design methods into engine style profiles and evaluation logic.
 - [AI operator Skill](SKILL.md).
 
+## Machine-readable contracts
+
+The initial JSON Schema contract set is in [`schemas/README.md`](schemas/README.md). It defines the shared object model and payloads consumed by creation, reconstruction and QA workflows. Version 0.1.0 is an initial proposal; it has not yet been validated against a production compiler or renderer.
+
 ## Evidence and implementation policy
 
 This repository distinguishes source-archived claims, observations, inferences, proposals, implemented code, tested behavior and validated rules. Numeric thresholds in the source article remain source proposals until independently tested. Referenced local screenshots, telemetry, PPTX examples and code are not considered present unless separately committed.
