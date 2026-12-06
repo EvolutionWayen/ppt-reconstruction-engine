@@ -22,6 +22,19 @@ Before choosing layouts, classify audience, communication objective, delivery co
 
 These are research-derived strategy profiles, not official creator-defined product names. Select one primary strategy; optional secondary strategies must have explicitly scoped roles and shared design tokens. Do not mix incompatible visual languages on the same page. For dense executive or analytical decks, do not force-fit any profile; optimize information design and audience comprehension first.
 
+## Visual case acquisition and annotation
+
+When using external design references, follow docs/cases/07-visual-case-annotation-protocol.md and schemas/case-annotation.schema.json.
+
+1. Register the project source and access date.
+2. Classify source reliability separately from visual evidence strength.
+3. Classify rights before saving any image or deck locally.
+4. Inspect each slide/page individually; assign page role and evidence locator.
+5. Separate OBSERVED, INFERRED, PROPOSED and UNKNOWN.
+6. Annotate visual dimensions and confidence; do not guess font names, dimensions or motion from static images.
+7. Only promote a case to ACTIVE after the annotation QA gates pass. Project pages without visible slides remain SOURCE_INDEX only.
+8. Create a new-content reproduction brief and evaluate it against the controlled benchmark. Never reuse distinctive protected artwork or complete compositions.
+
 ## CREATE workflow
 
 1. Clarify audience, objective, desired action, delivery context and brand constraints.
