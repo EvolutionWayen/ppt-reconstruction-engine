@@ -1,0 +1,86 @@
+{
+  "version": "1.0.0",
+  "description": "Initial capability model; entries are conservative defaults, not universal claims about every library or PowerPoint version.",
+  "targets": {
+    "p:sp": {
+      "supports": [
+        "text",
+        "preset_geometry",
+        "custom_geometry",
+        "solid_fill",
+        "gradient_fill",
+        "line",
+        "shape_effects"
+      ],
+      "limitations": [
+        "advanced text warp and complex effects require OOXML-level handling"
+      ]
+    },
+    "p:pic": {
+      "supports": [
+        "raster_image",
+        "alpha_channel",
+        "native_crop",
+        "transparency"
+      ],
+      "limitations": [
+        "source pixels are not vector-editable",
+        "mask behavior differs from crop"
+      ]
+    },
+    "p:cxnSp": {
+      "supports": [
+        "connectors",
+        "endpoints",
+        "arrowheads"
+      ],
+      "limitations": [
+        "complex freeform paths may be better represented as p:sp with a:custGeom"
+      ]
+    },
+    "p:grpSp": {
+      "supports": [
+        "nested_shapes",
+        "shared_transform"
+      ],
+      "limitations": [
+        "group transform math must be preserved"
+      ]
+    },
+    "p:graphicFrame": {
+      "supports": [
+        "charts",
+        "tables",
+        "embedded_graphic_objects"
+      ],
+      "limitations": [
+        "specific chart/table editability depends on package parts and writer support"
+      ]
+    },
+    "svg_embed": {
+      "supports": [
+        "vector_display",
+        "scalable_rendering"
+      ],
+      "limitations": [
+        "not equivalent to editable PowerPoint paths; consumer compatibility varies"
+      ]
+    },
+    "raster_fallback": {
+      "supports": [
+        "visual_fidelity_when_rendered"
+      ],
+      "limitations": [
+        "loses object-level editability; increases rasterized_ratio"
+      ]
+    }
+  },
+  "required_environment_facts": [
+    "exporter_name",
+    "exporter_version",
+    "target_application",
+    "target_application_version",
+    "render_engine",
+    "render_engine_version"
+  ]
+}
