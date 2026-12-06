@@ -150,7 +150,7 @@
           ]
         },
         "bounds": {
-          "$ref": "common.schema.json#/$defs/rect"
+          "$ref": "#/$defs/object_bounds"
         },
         "transform": {
           "type": "object",
@@ -1536,6 +1536,37 @@
             "not_tested",
             "not_applicable"
           ]
+        }
+      }
+    },
+    "object_bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rotation_deg": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
         }
       }
     }
