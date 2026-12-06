@@ -154,3 +154,100 @@ cases:
     confidence: "medium"
     rights_status: "link_only"
     local_asset: null
+
+  - case_id: "ruip-toshiba-aircon-launch"
+    creator: "锐普 PPT"
+    title: "东芝空调发布会"
+    source_url: "https://www.rapidesign.cn/case.html"
+    source_type: "official"
+    project_type: "manufacturing_product_launch"
+    page_roles: ["product_hero", "feature_explainer", "launch_narrative"]
+    observed_tokens: []
+    inferred_rules: []
+    confidence: "low"
+    rights_status: "permission_required"
+    local_asset: null
+    inspection_status: "not_inspected"
+  - case_id: "ruip-liurun-2024-talk"
+    creator: "锐普 PPT"
+    title: "2024进化的力量·刘润年度演讲"
+    source_url: "https://www.rapidesign.cn/case.html"
+    source_type: "official"
+    project_type: "annual_keynote"
+    page_roles: ["thesis", "data", "story", "section_divider"]
+    observed_tokens: []
+    inferred_rules: []
+    confidence: "low"
+    rights_status: "permission_required"
+    local_asset: null
+    inspection_status: "not_inspected"
+  - case_id: "ruip-shanghai-investment-promotion-2024"
+    creator: "锐普 PPT"
+    title: "2024上海全球投资促进大会"
+    source_url: "https://www.rapidesign.cn/case/6.html"
+    source_type: "official"
+    project_type: "government_investment_promotion"
+    page_count: 26
+    page_roles: ["cover", "city_profile", "data", "policy", "investment_opportunity"]
+    observed_tokens: []
+    inferred_rules: []
+    confidence: "low"
+    rights_status: "permission_required"
+    local_asset: null
+    inspection_status: "not_inspected"
+  - case_id: "ruip-yixian-ar-launch"
+    creator: "锐普 PPT"
+    title: "易现发布会"
+    source_url: "https://www.rapidesign.cn/case/152.html"
+    source_type: "official"
+    project_type: "ar_ai_product_launch"
+    page_count: 13
+    page_roles: ["product_hero", "technology_explainer", "product_scene"]
+    observed_tokens: []
+    inferred_rules: []
+    confidence: "low"
+    rights_status: "permission_required"
+    local_asset: null
+    inspection_status: "not_inspected"
+  - case_id: "ruip-zte-5g-forum"
+    creator: "锐普 PPT"
+    title: "5G新生长论坛发布PPT"
+    source_url: "https://www.rapidesign.cn/case/174.html"
+    source_type: "official"
+    project_type: "technology_forum"
+    page_count: 21
+    page_roles: ["industry_trend", "thesis", "technology_explainer", "data"]
+    observed_tokens: []
+    inferred_rules: []
+    confidence: "low"
+    rights_status: "permission_required"
+    local_asset: null
+    inspection_status: "not_inspected"
+  - case_id: "ruip-liangxin-product-launch"
+    creator: "锐普 PPT"
+    title: "良信新品发布会"
+    source_url: "https://www.rapidesign.cn/case/141.html"
+    source_type: "official"
+    project_type: "electrical_product_launch"
+    page_count: 37
+    page_roles: ["product_hero", "feature_explainer", "product_scene"]
+    observed_tokens: []
+    inferred_rules: []
+    confidence: "low"
+    rights_status: "permission_required"
+    local_asset: null
+    inspection_status: "not_inspected"
+  - case_id: "ruip-evergrande-auto-launch"
+    creator: "锐普 PPT"
+    title: "恒大汽车品牌发布会"
+    source_url: "https://www.rapidesign.cn/case/178.html"
+    source_type: "official"
+    project_type: "automotive_brand_launch"
+    page_count: 41
+    page_roles: ["brand_thesis", "product_hero", "feature_explainer"]
+    observed_tokens: []
+    inferred_rules: []
+    confidence: "low"
+    rights_status: "permission_required"
+    local_asset: null
+    inspection_status: "not_inspected"
