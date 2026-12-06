@@ -40,3 +40,13 @@ This repository distinguishes source-archived claims, observations, inferences, 
 6. Validate rendered output in declared target environments.
 7. Never invent data, brand assets, test results or implementation status.
 8. Learn abstract design principles from public examples; do not reproduce protected slide artwork, characters, templates, logos or assets without permission.
+
+## Design Object Model 2.0
+
+The V0.1 contracts remain intact for backward compatibility. V2 introduces a richer, renderer-independent object representation with explicit type-specific payloads, spatial relationships, layer order, visual effects, PowerPoint export mapping, and editability assessment.
+
+- [Object Model V2 schema](schemas/object-v2.schema.json)
+- [V0.1 → V2 migration guide](schemas/object-model-v2-migration.md)
+- [V2 text/layering fixture](examples/schema-v2/text-with-layering.json)
+
+V2 is a proposed contract, not yet a validated production format. JSON Schema checks structural shape only; semantic graph integrity, OOXML output, rendering fidelity, and actual editability require separate tests.
