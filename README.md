@@ -17,54 +17,14 @@ Both share a design ontology, intermediate representation (IR), brand constraint
 - [Screenshot reconstruction method](docs/04-screenshot-to-editable-ppt.md).
 - [PowerPoint technical standards](docs/05-powerpoint-technical-standards.md).
 - [Quality assurance](docs/06-quality-assurance.md).
-- [Chinese PPT design case library](docs/cases/README.md) — research on Ruip, Pangmen Zuodao, Wo Dong Ge P and Qiuye PPT; includes real public cases, style rules, reproduction exercises and evaluation criteria.
-- [Machine-readable style profiles](docs/cases/style-profiles.yaml) — four research-derived style strategies and selection/QA gates.
-- [Style-system mapping](docs/cases/05-style-system-mapping.md) — converts public design methods into engine style profiles and evaluation logic.
+- [Chinese PPT design case library](docs/cases/README.md).
+- [Machine-readable style profiles](docs/cases/style-profiles.yaml).
+- [Style-system mapping](docs/cases/05-style-system-mapping.md).
 - [AI operator Skill](SKILL.md).
 
 ## Machine-readable contracts
 
-The initial JSON Schema contract set is in [`schemas/README.md`](schemas/README.md). It defines the shared object model and payloads consumed by creation, reconstruction and QA workflows. Version 0.1.0 is an initial proposal; it has not yet been validated against a production compiler or renderer.
-
-## Evidence and implementation policy
-
-This repository distinguishes source-archived claims, observations, inferences, proposals, implemented code, tested behavior and validated rules. Numeric thresholds in the source article remain source proposals until independently tested. Referenced local screenshots, telemetry, PPTX examples and code are not considered present unless separately committed.
-
-## Principles
-
-1. Preserve original source material.
-2. Separate observation, inference, proposal and verified fact.
-3. Prefer editable native PowerPoint objects over flattened slide images.
-4. Model meaning and relationships before visual styling.
-5. Evaluate aesthetics with both measurable checks and expert review.
-6. Validate rendered output in declared target environments.
-7. Never invent data, brand assets, test results or implementation status.
-8. Learn abstract design principles from public examples; do not reproduce protected slide artwork, characters, templates, logos or assets without permission.
-
-## Design Object Model 2.0
-
-The V0.1 contracts remain intact for backward compatibility. V2 introduces a richer, renderer-independent object representation with explicit type-specific payloads, spatial relationships, layer order, visual effects, PowerPoint export mapping, and editability assessment.
-
-- [Object Model V2 schema](schemas/object-v2.schema.json)
-- [V0.1 → V2 migration guide](schemas/object-model-v2-migration.md)
-- [V2 text/layering fixture](examples/schema-v2/text-with-layering.json)
-
-V2 is a proposed contract, not yet a validated production format. JSON Schema checks structural shape only; semantic graph integrity, OOXML output, rendering fidelity, and actual editability require separate tests.
-
-### V2 semantic validation
-
-- [Document envelope schema](schemas/object-model-v2-document.schema.json)
-- [Semantic validator](validators/object_model_v2.py)
-- [Validator tests](tests/test_object_model_v2.py)
-
-Run semantic checks with:
-
-```bash
-python validators/object_model_v2.py path/to/object-model-v2-document.json
-python -m unittest discover -s tests -v
-```
-
-The semantic validator complements JSON Schema by checking object references, group containment cycles, occlusion order, export target compatibility, crop bounds, and evidence required for fully-native editability claims. JSON Schema validation must still run separately.
+The initial JSON Schema contract set is in [schemas/README.md](schemas/README.md). V0.1 is an initial proposal. V2 adds type-specific payloads, spatial relationships, layer order, visual effects, export mapping and editability assessment. Structural and semantic validation do not prove rendered fidelity or GUI editability.
 
 ## PowerPoint Object Mapping Engine
 
@@ -73,18 +33,44 @@ The mapping layer converts DOM V2 objects into explicit PresentationML export pl
 - [Mapping engine overview](powerpoint-mapping/README.md)
 - [Mapping rules](powerpoint-mapping/mapping-rules.v1.json)
 - [Capability matrix](powerpoint-mapping/capability-matrix.v1.json)
-- [Mapping decisions](powerpoint-mapping/decision-record.md)
-- [Technical references](powerpoint-mapping/references.md)
 - [Mapping planner](validators/powerpoint_mapping.py)
-- [Mapping planner tests](tests/test_powerpoint_mapping.py)
+
+## PPTX Compiler & Renderer — MVP
+
+The first writer implementation compiles a conservative subset of DOM V2 into a real PPTX using native PowerPoint objects.
+
+**Supported now**
+- Text boxes with editable paragraphs/runs and basic font formatting.
+- Native preset shapes: rectangle, rounded rectangle, ellipse and triangle.
+- Straight native connectors.
+- Raster images as editable picture objects.
+- Normalized canvas geometry, rotation, hidden-object skipping and back-to-front z-order emission.
+- Fail-closed behavior for unsupported object kinds, geometry and fill modes.
+
+**Not yet supported**
+- Gradient fills, advanced text effects, freeform/custom geometry, SVG path conversion, groups, charts, tables, video, masks and complex effects.
+- PowerPoint GUI reopen/edit/resave round-trip.
+- Pixel-level comparison across PowerPoint and LibreOffice renderers.
+
+Files:
+- [Compiler package](pptx_compiler/)
+- [Compiler implementation](pptx_compiler/compiler.py)
+- [Package inspector](validators/pptx_package.py)
+- [Compiler tests](tests/test_pptx_compiler.py)
+- [Demo document](examples/pptx-mvp/demo-document.json)
 
 Run locally:
 
 ```bash
-python -m pip install jsonschema
+python -m pip install python-pptx lxml jsonschema
 python -m unittest discover -s tests -v
 python validators/validate_object_schemas.py
-python validators/powerpoint_mapping.py examples/mapping-v1/mapping-request.json
+python -m pptx_compiler.cli examples/pptx-mvp/demo-document.json /tmp/compiler-demo.pptx
+python validators/pptx_package.py /tmp/compiler-demo.pptx
 ```
 
-GitHub Actions runs unit tests and Draft 2020-12 fixture validation when relevant files change. The mapping planner creates an export plan only; a PPTX writer, OOXML package inspection, renderer comparison, and editability round-trip are still required.
+The package inspector checks ZIP integrity, required PresentationML parts, slide count, native object counts, text runs and shape-tree order. This is package-level evidence only. It does not certify PowerPoint application round-trip editability, renderer fidelity, font availability or semantic correctness of every visual relationship.
+
+## Evidence policy
+
+Distinguish proposed, implemented, tested and validated behavior. A successful compile means a PPTX package was written; a successful package inspection means expected package structures were found. Neither means that every feature works identically in Microsoft PowerPoint. Never claim test results or capabilities that have not been executed in the declared environment.
