@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evolutionwayen.github.io/ppt-reconstruction-engine/schemas/common.schema.json",
+  "title": "Common Types",
+  "$defs": {
+    "id": {"type":"string","minLength":1,"maxLength":128,"pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]*$"},
+    "confidence": {"type":"number","minimum":0,"maximum":1},
+    "point": {"type":"object","additionalProperties":false,"required":["x","y"],"properties":{"x":{"type":"number","minimum":0,"maximum":1},"y":{"type":"number","minimum":0,"maximum":1}}},
+    "rect": {"type":"object","additionalProperties":false,"required":["x","y","width","height"],"properties":{"x":{"type":"number","minimum":0,"maximum":1},"y":{"type":"number","minimum":0,"maximum":1},"width":{"type":"number","exclusiveMinimum":0,"maximum":1},"height":{"type":"number","exclusiveMinimum":0,"maximum":1},"rotation_deg":{"type":"number","minimum":-360,"maximum":360}}},
+    "color": {"oneOf":[{"type":"string","pattern":"^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"},{"type":"object","additionalProperties":false,"required":["r","g","b"],"properties":{"r":{"type":"integer","minimum":0,"maximum":255},"g":{"type":"integer","minimum":0,"maximum":255},"b":{"type":"integer","minimum":0,"maximum":255},"a":{"type":"number","minimum":0,"maximum":1}}}]},
+    "provenance": {"type":"object","additionalProperties":false,"required":["kind"],"properties":{"kind":{"enum":["source","observed","inferred","generated","user_provided","unknown"]},"source_ref":{"type":"string"},"description":{"type":"string"},"captured_at":{"type":"string","format":"date-time"},"tool":{"type":"string"},"notes":{"type":"string"}}},
+    "uncertainty": {"type":"object","additionalProperties":false,"required":["status"],"properties":{"status":{"enum":["known","estimated","ambiguous","unknown"]},"confidence":{"$ref":"#/$defs/confidence"},"alternatives":{"type":"array","items":{"type":"string"}},"notes":{"type":"string"}}}
+  }
+}
