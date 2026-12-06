@@ -1,28 +1,43 @@
 # Aesthetic Intelligence Engine (AIE) V1
 
-AIE is an explainable design-evaluation layer over Design Object Model V2, not an opaque beauty-score generator.
+AIE evaluates design evidence; it is not a subjective beauty oracle. It consumes a Design Object Model V2 document and an optional profile, then emits explainable metrics, findings, confidence, and explicit review boundaries.
+
+## Evaluation contract
+
+- Input: `{model_version, objects}`, optional `slide` metadata and profile JSON.
+- Output: dimension-level measured scores, rule findings, object-level evidence, confidence, and review requirements.
+- Technical layout safety remains owned by Visual QA. AIE does not duplicate or override its pass/fail gate.
+- Deterministic metrics are not expert taste. Composition quality, narrative hierarchy, image focal-point protection, brand fit, and overall aesthetic quality remain `not_scored` until calibrated against expert-labelled cases.
+
+## V1 dimensions
+
+| Dimension | V1 measurement | Boundary |
+|---|---|---|
+| Typography | font-size scale, explicit font coverage, family count | Does not judge typeface beauty or actual glyph rendering |
+| Layout grammar | shared left/top alignment, margin consistency, canvas occupancy | Bounding-box heuristics; not a grid-intent detector |
+| Information density | visible object count and occupied-area ratio | No semantic importance model |
+| Color system | distinct declared solid colors and palette spread | Does not calculate text/background contrast without reliable pairing |
+| Composition | expert review required | No objective composition score in V1 |
+| Asset quality | expert review required | No image-resolution/focal-point inspection in V1 |
+| Brand fidelity | profile coverage only when explicit constraints exist | Missing brand data is unknown, never a pass |
 
 ## Run
 
-    python validators/aesthetic_qa.py examples/aesthetic-qa/demo-document.json --brand examples/aesthetic-qa/demo-brand.json --profile aesthetic-engine/profiles/corporate-report.json --output /tmp/aie-report.json
-
-## V1 measurable dimensions
-
-- Composition proxies: normalized bounds, shared alignment guides, margins, content envelope and summed bounding-box area.
-- Typography: explicit font-size levels, size range and font-family inventory.
-- Color: explicit hex colors, exact brand-token comparison and contrast where foreground and containing solid background are explicit.
-- Assets: image count and crop-metadata inventory.
-
-These are measurements and screening signals, not perceptual scores.
-
-## Subjective review dimensions
-
-Composition balance, visual hierarchy, reading path, whitespace quality, brand aesthetic fit, image-subject protection and overall art direction remain unscored and require calibrated expert/vision review.
+```bash
+python validators/aesthetic_qa.py examples/aesthetic-qa/demo-document.json --profile aesthetic-engine/profiles/premium-editorial.json --output /tmp/aesthetic-report.json
+python -m unittest discover -s tests -v
+```
 
 ## Rule lifecycle
 
-V1 rules are proposed until validated against expert-labelled cases. Promotion requires reproducible evidence, false-positive analysis and calibration notes.
+Every rule has a lifecycle: `hypothesis`, `proposed`, `tested`, `validated`, or `deprecated`. V1 rules are deliberately marked `tested` only after unit coverage; thresholds are starting heuristics, not universal design laws.
 
-## Limitations
+## Calibration roadmap
 
-Bounding boxes do not represent visible alpha/glyph pixels. Exact palette matching does not understand semantic roles or approved tints. Contrast is not reliable over photographs, gradients, transparency or complex overlays. Density is a geometric proxy, not a clutter detector. No aggregate aesthetic score is produced.
+1. Build a labelled corpus of real slides and expert pairwise judgments.
+2. Record scene, audience, brand, slide role, renderer, fonts, and reference provenance.
+3. Calibrate thresholds by profile and slide role; report inter-rater agreement.
+4. Add image-region and rendered-pixel evidence before judging focal points or optical balance.
+5. Keep model judgment separate from measured metrics and preserve reviewer overrides.
+
+AIE report scores are diagnostic indicators, not a single composite "beauty score".
