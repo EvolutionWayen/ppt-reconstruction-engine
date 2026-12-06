@@ -36,7 +36,7 @@ def _text_runs(obj):
     for p in obj.get("payload",{}).get("paragraphs",[]):
         for run in p.get("runs",[]): yield run
 
-def analyze_document(document:dict[str,Any], profile:dict[str,Any]|None=None)->dict[str,Any]:
+def analyze_document(document:dict[str,Any], profile:dict[str,Any]|None=None, brand:dict[str,Any]|None=None)->dict[str,Any]:
     thresholds={**DEFAULTS, **(profile or {}).get("thresholds",{})}
     objects=document.get("objects",[]) if isinstance(document,dict) else []
     visible=[o for o in objects if isinstance(o,dict) and not o.get("layer",{}).get("hidden",False)]
@@ -92,6 +92,14 @@ def analyze_document(document:dict[str,Any], profile:dict[str,Any]|None=None)->d
         finding("AIE-DEN-001","review","Slide may be visually dense; inspect semantic importance, whitespace and grouping.",
                 [o.get("object_id") for o in visible],**density)
     colors=sorted(set(c for o in visible for c in _walk_colors(o)))
+    brand_tokens=((brand or {}).get("tokens",{}).get("colors",{}))
+    brand_colors=sorted(set(str(v).upper()[:7] for v in brand_tokens.values()
+                             if isinstance(v,str) and len(v) in (7,9) and v.startswith("#")))
+    brand_typography=(brand or {}).get("tokens",{}).get("typography",{})
+    approved_fonts=sorted(set(v.get("font_family") for v in brand_typography.values()
+                              if isinstance(v,dict) and v.get("font_family")))
+    unmatched_colors=sorted(set(colors)-set(brand_colors)) if brand else []
+    unapproved_fonts=sorted(set(families)-set(approved_fonts)) if brand and approved_fonts else []
     if len(colors)>thresholds["distinct_color_review"]:
         finding("AIE-COL-001","info","Many distinct declared solid colors are present; verify palette discipline.",
                 [o.get("object_id") for o in visible],distinct_color_count=len(colors),colors=colors)
@@ -104,7 +112,11 @@ def analyze_document(document:dict[str,Any], profile:dict[str,Any]|None=None)->d
       "color_system":{"status":"measured" if colors else "insufficient_evidence","distinct_declared_solid_color_count":len(colors)},
       "composition":{"status":"expert_review_required"},
       "asset_quality":{"status":"expert_review_required"},
-      "brand_fidelity":{"status":"brand_profile_and_expert_review_required" if not (profile or {}).get("brand_constraints") else "constraints_not_yet_scored"},
+      "brand_fidelity":({"status":"measured_with_partial_constraints","brand_id":brand.get("brand_id"),
+          "declared_brand_color_count":len(brand_colors),"used_brand_color_count":len(set(colors)&set(brand_colors)),
+          "unmatched_declared_colors":unmatched_colors,"approved_font_families":approved_fonts,
+          "unapproved_font_families":unapproved_fonts} if brand else
+          {"status":"brand_profile_and_expert_review_required"}),
       "overall_aesthetic_quality":"not_scored"
     }
     return {"report_version":"1.0.0","engine":"AIE","profile_id":(profile or {}).get("profile_id"),
@@ -121,11 +133,12 @@ def analyze_document(document:dict[str,Any], profile:dict[str,Any]|None=None)->d
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument("document",type=Path)
-    p.add_argument("--profile",type=Path); p.add_argument("--output",type=Path); args=p.parse_args()
+    p.add_argument("--profile",type=Path); p.add_argument("--brand",type=Path); p.add_argument("--output",type=Path); args=p.parse_args()
     try:
         doc=json.loads(args.document.read_text(encoding="utf-8"))
         profile=json.loads(args.profile.read_text(encoding="utf-8")) if args.profile else None
-        report=analyze_document(doc,profile)
+        brand=json.loads(args.brand.read_text(encoding="utf-8")) if args.brand else None
+        report=analyze_document(doc,profile,brand)
     except (OSError,json.JSONDecodeError) as exc:
         print(f"ERROR: {exc}",file=sys.stderr); return 2
     rendered=json.dumps(report,ensure_ascii=False,indent=2)+"\n"
