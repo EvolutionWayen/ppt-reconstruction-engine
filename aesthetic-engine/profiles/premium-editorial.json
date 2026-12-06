@@ -1,0 +1,17 @@
+{
+  "profile_id": "premium-editorial",
+  "profile_version": "1.0.0",
+  "description": "A restrained editorial profile emphasizing disciplined typography, consistent margins, and controlled density. Thresholds are calibration starting points, not universal laws.",
+  "thresholds": {
+    "font_size_ratio_review": 4.5,
+    "alignment_tolerance": 0.012,
+    "margin_spread_review": 0.08,
+    "object_count_review": 28,
+    "occupied_area_review": 0.72,
+    "distinct_color_review": 8
+  },
+  "brand_constraints": {
+    "required_colors": [],
+    "approved_font_families": []
+  }
+}
