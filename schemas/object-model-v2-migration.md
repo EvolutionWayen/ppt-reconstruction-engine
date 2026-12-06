@@ -71,7 +71,7 @@ The repository includes `validators/object_model_v2.py` and unit tests. Run them
 
 ```bash
 python validators/object_model_v2.py path/to/object-model-v2-document.json
-python -m unittest tests/test_object_model_v2.py
+python -m unittest discover -s tests -v
 ```
 
 These checks are intentionally separate from JSON Schema validation. They check cross-object references, group containment cycles, occlusion ordering, object-kind/PowerPoint-target compatibility, image crop exhaustion, and evidence for fully-native editability claims. They do not inspect generated OOXML or prove PowerPoint round-trip behavior.
