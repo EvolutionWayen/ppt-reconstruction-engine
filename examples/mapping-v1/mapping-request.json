@@ -1,0 +1,72 @@
+{
+  "model_version": "2.0.0",
+  "environment": {
+    "exporter_name": "planned-pptx-writer",
+    "exporter_version": "0.0.0",
+    "target_application": "PowerPoint",
+    "target_application_version": "unspecified",
+    "render_engine": "not_configured",
+    "render_engine_version": "not_configured"
+  },
+  "objects": [
+    {
+      "object_id": "title-01",
+      "kind": "text",
+      "requirements": {
+        "must_remain_editable": true,
+        "allow_rasterization": false,
+        "features": [
+          "text_body",
+          "paragraph_runs"
+        ]
+      }
+    },
+    {
+      "object_id": "photo-01",
+      "kind": "image",
+      "requirements": {
+        "must_remain_editable": true,
+        "allow_rasterization": false,
+        "features": [
+          "image_asset",
+          "alpha_channel",
+          "native_crop"
+        ]
+      }
+    },
+    {
+      "object_id": "brand-mark-01",
+      "kind": "svg",
+      "requirements": {
+        "must_remain_editable": false,
+        "allow_rasterization": false,
+        "features": [
+          "svg_asset"
+        ]
+      }
+    },
+    {
+      "object_id": "chart-01",
+      "kind": "chart",
+      "requirements": {
+        "must_remain_editable": true,
+        "allow_rasterization": false,
+        "features": [
+          "chart_data"
+        ]
+      }
+    },
+    {
+      "object_id": "hero-group-01",
+      "kind": "group",
+      "requirements": {
+        "must_remain_editable": true,
+        "allow_rasterization": false,
+        "features": [
+          "child_objects",
+          "group_transform"
+        ]
+      }
+    }
+  ]
+}
