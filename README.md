@@ -18,6 +18,7 @@ Both share a design ontology, intermediate representation (IR), brand constraint
 - [PowerPoint technical standards](docs/05-powerpoint-technical-standards.md).
 - [Quality assurance](docs/06-quality-assurance.md).
 - [Chinese PPT design case library](docs/cases/README.md) — research on Ruip, Pangmen Zuodao, Wo Dong Ge P and Qiuye PPT; includes real public cases, style rules, reproduction exercises and evaluation criteria.
+- [Machine-readable style profiles](docs/cases/style-profiles.yaml) — four research-derived style strategies and selection/QA gates.
 - [Style-system mapping](docs/cases/05-style-system-mapping.md) — converts public design methods into engine style profiles and evaluation logic.
 - [AI operator Skill](SKILL.md).
 
